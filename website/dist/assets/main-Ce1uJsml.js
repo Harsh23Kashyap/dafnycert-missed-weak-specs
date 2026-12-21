@@ -16,6 +16,7 @@
         <fieldset class="toggles" id="toggles"><legend class="label" id="toggles-legend"></legend></fieldset>
       </details>`;const a=S("div",{class:"bpanel bench__cases span-6 start-7"});a.innerHTML=`
       <h3>Methods in the cohort</h3>
+      <p class="legend-line" id="case-label-note">The certificate determines whether a method is weak or strong. Words in its source filename do not determine that label.</p>
       <div class="seg" role="group" aria-label="Which methods to list">
         <button type="button" data-filter="missed" aria-pressed="true">Missed</button><button type="button" data-filter="few" aria-pressed="false">Caught once or twice</button><button type="button" data-filter="weak" aria-pressed="false">All weak</button><button type="button" data-filter="all" aria-pressed="false">All</button>
       </div>
