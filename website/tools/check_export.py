@@ -53,6 +53,10 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     record = json.load(open(sys.argv[1]))
+    sets = record.get("sets")
+    if not isinstance(sets, dict) or set(sets) != {"a", "b"}:
+        print("FAIL estimate record must contain exactly operator sets a and b")
+        sys.exit(1)
     data = json.load(open(find_data(sys.argv[2] if len(sys.argv) > 2 else None)))
     problems = []
 

@@ -40,5 +40,5 @@ Then extract only what the analysis reads; see `scripts/extract_image.py` and FE
 
 ```bash
 cd ..   # package root
-environment/.venv/bin/python -m pytest -q tests
+PYTHONPATH=vendor environment/.venv/bin/python -m pytest -q tests
 ```

@@ -28,13 +28,13 @@ Python 3.12 with uv, on Apple silicon macOS. No Docker, account or API key. Full
 
 ```bash
 cd environment && uv sync --frozen && cd ..
-environment/.venv/bin/python -B -m pytest -q -p no:cacheprovider tests         # 17 tests
-environment/.venv/bin/python scripts/run_baseline.py <run-name> --skip-recheck   # Table 5 re-score (needs the artifact)
-environment/.venv/bin/python scripts/run_extension.py <run-name>                 # capture-recapture run (needs the artifact)
-environment/.venv/bin/python scripts/run_amendment2.py <run-name>                # AMENDMENT-2 operator-set sweep (needs the artifact)
-environment/.venv/bin/python validate/validate_extension.py results/extension/primary-1/extension.json "$(mktemp -d)/validation.json"
-environment/.venv/bin/python validate/validate_amendment2.py results/extension/amendment-2-1/amendment2.json "$(mktemp -d)/validation.json"
-environment/.venv/bin/python validate/validate_table5.py results/baseline/full-1/table5.json "$(mktemp -d)/validation.json"
+PYTHONPATH=vendor environment/.venv/bin/python -B -m pytest -q -p no:cacheprovider tests         # 17 tests
+PYTHONPATH=vendor environment/.venv/bin/python scripts/run_baseline.py <run-name> --skip-recheck   # Table 5 re-score (needs the artifact)
+PYTHONPATH=vendor environment/.venv/bin/python scripts/run_extension.py <run-name>                 # capture-recapture run (needs the artifact)
+PYTHONPATH=vendor environment/.venv/bin/python scripts/run_amendment2.py <run-name>                # AMENDMENT-2 operator-set sweep (needs the artifact)
+PYTHONPATH=vendor environment/.venv/bin/python validate/validate_extension.py results/extension/primary-1/extension.json "$(mktemp -d)/validation.json"
+PYTHONPATH=vendor environment/.venv/bin/python validate/validate_amendment2.py results/extension/amendment-2-1/amendment2.json "$(mktemp -d)/validation.json"
+PYTHONPATH=vendor environment/.venv/bin/python validate/validate_table5.py results/baseline/full-1/table5.json "$(mktemp -d)/validation.json"
 python3 -B validate/compare_reruns.py "$(mktemp -d)/rerun.json" check check   # saved results only: 3,304 fields, 0 differences
 ```
 
