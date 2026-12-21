@@ -28,7 +28,7 @@ Python 3.12 with uv, on Apple silicon macOS. No Docker, account or API key. Full
 
 ```bash
 cd environment && uv sync --frozen && cd ..
-PYTHONPATH=vendor environment/.venv/bin/python -B -m pytest -q -p no:cacheprovider tests         # 17 tests
+PYTHONPATH=vendor environment/.venv/bin/python -B -m pytest -q -p no:cacheprovider tests         # 22 tests (17 original, 5 launcher checks)
 PYTHONPATH=vendor environment/.venv/bin/python scripts/run_baseline.py <run-name> --skip-recheck   # Table 5 re-score (needs the artifact)
 PYTHONPATH=vendor environment/.venv/bin/python scripts/run_extension.py <run-name>                 # capture-recapture run (needs the artifact)
 PYTHONPATH=vendor environment/.venv/bin/python scripts/run_amendment2.py <run-name>                # AMENDMENT-2 operator-set sweep (needs the artifact)
@@ -40,7 +40,7 @@ python3 -B validate/compare_reruns.py "$(mktemp -d)/rerun.json" check check   # 
 
 The sealed `run_baseline.py` still uses the original three-system clean-subset rule. It reproduces 3,578 methods and a ProofPulse clean MCC of 0.5230, including the two recorded differences from the paper in `results/baseline/full-1/table5.json`. The corrected 3,570-method subset and clean MCC of 0.5228 come from the separate artifact cross-check in `results/baseline/paper-replication-crosscheck/clean_subset_check.json`, after dropping eight methods with error records in the fourth, `dafnycert_strong`, run. That correction does not rewrite the sealed runner or its first results. The 3,304-field rerun comparison checks agreement between the saved runs; it preserves those baseline differences rather than applying the later filter.
 
-The artifact is 2.52 GB and stays outside this folder, in a shared `cache/` folder beside the project.
+The artifact is 2.52 GB and stays outside this folder, in a shared `cache/` folder beside the project. For the optional native certificate recheck, use the portable launcher in `environment/NATIVE_RECHECK.md`. It leaves the sealed historical wrappers unchanged. The recheck is still unrun.
 
 Site:
 
