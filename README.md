@@ -38,6 +38,8 @@ environment/.venv/bin/python validate/validate_table5.py results/baseline/full-1
 python3 -B validate/compare_reruns.py "$(mktemp -d)/rerun.json" check check   # saved results only: 3,304 fields, 0 differences
 ```
 
+The sealed `run_baseline.py` still uses the original three-system clean-subset rule. It reproduces 3,578 methods and a ProofPulse clean MCC of 0.5230, including the two recorded differences from the paper in `results/baseline/full-1/table5.json`. The corrected 3,570-method subset and clean MCC of 0.5228 come from the separate artifact cross-check in `results/baseline/paper-replication-crosscheck/clean_subset_check.json`, after dropping eight methods with error records in the fourth, `dafnycert_strong`, run. That correction does not rewrite the sealed runner or its first results. The 3,304-field rerun comparison checks agreement between the saved runs; it preserves those baseline differences rather than applying the later filter.
+
 The artifact is 2.52 GB and stays outside this folder, in a shared `cache/` folder beside the project.
 
 Site:

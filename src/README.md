@@ -8,3 +8,5 @@ Study code, sealed with PROTOCOL.md (hashes in results/freeze.json).
 - `power_sim.py`: the simulation run before the protocol was locally hash-sealed.
 
 Run through `scripts/run_extension.py`, `scripts/run_amendment2.py` (which imports `capture.py` and `incidence.py`) and `scripts/run_baseline.py`. Tests: `environment/.venv/bin/python -B -m pytest -q -p no:cacheprovider tests` from the package root.
+
+`table5.py` preserves the original three-system clean subset (3,578 methods). The later four-run error filter is recorded separately in `results/baseline/paper-replication-crosscheck/clean_subset_check.json` (3,570 methods); it is not applied by this sealed source. See the main README for the two baseline differences and the cross-check.
