@@ -88,7 +88,10 @@ export class Bench {
         <button type="button" class="btn btn--secondary" data-preset="deployed">Deployed 12</button>
         <button type="button" class="btn btn--secondary" data-preset="none">Clear set</button>
       </div>
-      <fieldset class="toggles" id="toggles"><legend class="label" id="toggles-legend"></legend></fieldset>`;
+      <details class="operator-picker"${window.matchMedia("(min-width: 640px)").matches ? " open" : ""}>
+        <summary>Choose individual operators</summary>
+        <fieldset class="toggles" id="toggles"><legend class="label" id="toggles-legend"></legend></fieldset>
+      </details>`;
     const cases = h("div", { class: "bpanel bench__cases span-6 start-7" });
     cases.innerHTML = `
       <h3>Methods in the cohort</h3>

@@ -201,12 +201,11 @@ code { font-family: var(--font-display); font-size: 0.95em; }
   #limits > .wrap > .fill, #limits .grid.fill > .frame--fill { flex: 1 1 auto; }
 }
 
-/* a phone: the study's checks paragraph is in the limits ledger too, the cards keep their words and drop their pictures,
-   and the bench drops the playback, the operator chips and the toggle wall (presets stay) so each section stays near its screens */
+/* Phone cards omit their pictures; individual operators stay available in the disclosure. */
 @media (max-width: 639px) {
   .desk-only { display: none; }
   #study .card .panel { display: none; }
-  #bench .toggles, #bench .oprow, #bench .oprow + .legend-line { display: none; }
+  #bench .oprow, #bench .oprow + .legend-line { display: none; }
   #bench .case-list { max-height: 176px; }
   /* the compare table keeps its six headline rows on a phone; the full table is on a wider screen */
   #cmp tbody tr:nth-child(4), #cmp tbody tr:nth-child(5), #cmp tbody tr:nth-child(7), #cmp tbody tr:nth-child(9) { display: none; }
@@ -220,3 +219,6 @@ code { font-family: var(--font-display); font-size: 0.95em; }
   .hero-split > .hero-visual.tally-frame { flex: none; height: auto; }
   .hero .tally-frame > .tally { flex: none; height: 360px; min-height: 360px; }
 }
+
+.operator-picker > summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; font-family: var(--font-display); }
+.operator-picker[open] > summary { margin-bottom: 16px; }
