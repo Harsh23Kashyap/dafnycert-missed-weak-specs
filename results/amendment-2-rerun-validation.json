@@ -1,0 +1,398 @@
+{
+ "validator": "validate/validate_amendment2.py",
+ "record": "results/extension/amendment-2-rerun-1/amendment2.json",
+ "inputs": {
+  "results/extension/amendment-2-rerun-1/amendment2.json": "7913c02ea7fb7c6199b5c41d479ec16f983da41ad2de5e2076bcf2aa207c8cbf",
+  "AMENDMENT-2.md": "2c71f3753f8aaf7185279e655eb08ed53226672ca908cf5c9bb7ac46550dc1c4",
+  "PROTOCOL.md": "adf850960cf022d5085cf219e0c43c7fd4d533d1a3a18cce3659c2203b1cf4f0",
+  "results/freeze.json": "37b4de48a95fe0c513d250b67b62d6e1de580f39943bcd8cf8fa187f457dc5d3",
+  "results/freeze-amendment-2.json": "bcd23e618ee016a4332c29b24fe1095e2db2f9526030d1d187f61a18fa648ea2",
+  "E1 records (Sample, run_options '--confirm-weak --gather-timing-data')": 489,
+  "certificate files (Sample)": 491
+ },
+ "seals": {
+  "results/freeze.json": {
+   "files": 17,
+   "mismatched": []
+  },
+  "results/freeze-amendment-2.json": {
+   "files": 2,
+   "mismatched": []
+  }
+ },
+ "passed": true,
+ "n_checks": 34,
+ "n_failed": 0,
+ "checks": [
+  {
+   "name": "matrix shape 491 x 34",
+   "ok": true,
+   "detail": "(491, 34)"
+  },
+  {
+   "name": "matrix methods equal record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "operator list equal record (same order)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "certified weak 431, record agrees",
+   "ok": true,
+   "detail": "431"
+  },
+  {
+   "name": "E1 records present 489 of 491",
+   "ok": true,
+   "detail": "489"
+  },
+  {
+   "name": "detected by any of 34 = 404, M = 27",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "deployed 12 detect the same 404 as all 34",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "extra operators equal record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part A S_obs",
+   "ok": true,
+   "detail": "404 vs 404"
+  },
+  {
+   "name": "Part A M",
+   "ok": true,
+   "detail": "27 vs 27"
+  },
+  {
+   "name": "Part A class_a",
+   "ok": true,
+   "detail": "10 vs 10"
+  },
+  {
+   "name": "Part A detected_strong",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "Part A every superset detects the same",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part A endpoints recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part A by_size recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part A overall recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part A histogram recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part A histogram rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part A histogram totals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part A set counts are binomial",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part B draws and stream",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part B unique_sets recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part B detected_strong_max recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part B all_draws recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part B draws_keeping_all_404 recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part B deployed recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part B deployed_position recomputed exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part B own stream share within 0.01 of record",
+   "ok": true,
+   "detail": "own 0.31085 vs record 0.30909"
+  },
+  {
+   "name": "Part B own stream: no random 12 keeps all 404",
+   "ok": true,
+   "detail": "403"
+  },
+  {
+   "name": "Part B outcome tally sums to draws",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reading rule A follows from share",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reading rule B follows from share",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Part C recorded as not run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hashes and seals",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two operators in the record's operator list",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "operator list equal record (same order)"
+   ]
+  },
+  {
+   "name": "reorder: swap two set-size rows of the histogram",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "Part A histogram recomputed exactly"
+   ]
+  },
+  {
+   "name": "score change: deployed-12 Chao2 plus 0.01",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "Part A endpoints recomputed exactly"
+   ]
+  },
+  {
+   "name": "score change: overall median Chao2 plus 0.5",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "Part A overall recomputed exactly"
+   ]
+  },
+  {
+   "name": "score change: Part B share 0.30909 to 0.51",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "Part B all_draws recomputed exactly",
+    "Part B own stream share within 0.01 of record",
+    "reading rule B follows from share"
+   ]
+  },
+  {
+   "name": "count change: one superset moved from O2 to O1",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "Part A overall recomputed exactly"
+   ]
+  },
+  {
+   "name": "label flip: reading rule B set to false",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "reading rule B follows from share"
+   ]
+  },
+  {
+   "name": "label flip: all-34 outcome O2 to O3",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "Part A endpoints recomputed exactly"
+   ]
+  },
+  {
+   "name": "membership change: extra operator list loses one entry",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "extra operators equal record"
+   ]
+  },
+  {
+   "name": "label flip: one certified-weak method relabelled strong in the certificates",
+   "target": "raw inputs",
+   "rejected": true,
+   "caught_by": [
+    "certified weak 431, record agrees",
+    "Part A detected_strong",
+    "Part B detected_strong_max recomputed exactly"
+   ]
+  },
+  {
+   "name": "membership change: one E1 record removed",
+   "target": "raw inputs",
+   "rejected": true,
+   "caught_by": [
+    "E1 records present 489 of 491",
+    "detected by any of 34 = 404, M = 27",
+    "Part A S_obs",
+    "Part A M",
+    "Part A by_size recomputed exactly",
+    "Part A overall recomputed exactly",
+    "Part B all_draws recomputed exactly",
+    "Part B deployed recomputed exactly",
+    "Part B deployed_position recomputed exactly",
+    "Part B own stream share within 0.01 of record"
+   ]
+  },
+  {
+   "name": "membership change: one detected method loses its only witness",
+   "target": "raw inputs",
+   "rejected": true,
+   "caught_by": [
+    "detected by any of 34 = 404, M = 27",
+    "Part A S_obs",
+    "Part A M",
+    "Part A class_a",
+    "Part A endpoints recomputed exactly",
+    "Part A by_size recomputed exactly",
+    "Part A overall recomputed exactly",
+    "Part A histogram recomputed exactly",
+    "Part B all_draws recomputed exactly",
+    "Part B draws_keeping_all_404 recomputed exactly",
+    "Part B deployed recomputed exactly",
+    "Part B deployed_position recomputed exactly",
+    "Part B own stream share within 0.01 of record"
+   ]
+  }
+ ],
+ "benign_controls": [
+  {
+   "name": "timestamps changed",
+   "accepted": true
+  },
+  {
+   "name": "JSON round trip",
+   "accepted": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "deployed_12": {
+    "T": 12,
+    "Q1": 38,
+    "Q2": 23,
+    "chao2_unseen": 26.850694444444443,
+    "chao2_lognormal_lo": 11.967394336996797,
+    "chao2_lognormal_hi": 60.243673087640865,
+    "jack1_unseen": 34.833333333333336,
+    "outcome": "O1"
+   },
+   "all_34": {
+    "T": 34,
+    "Q1": 13,
+    "Q2": 10,
+    "chao2_unseen": 6.88235294117647,
+    "chao2_lognormal_lo": 1.8594094990139929,
+    "chao2_lognormal_hi": 25.474099186885972,
+    "jack1_unseen": 12.617647058823529,
+    "outcome": "O2"
+   }
+  },
+  "part_a_overall": {
+   "sets": 4194304,
+   "chao2_percentiles": {
+    "0": 3.4957983193277307,
+    "2.5": 4.555785123966943,
+    "25": 7.211538461538462,
+    "50": 10.025641025641026,
+    "75": 13.444444444444445,
+    "97.5": 22.0,
+    "100": 37.21764705882352
+   },
+   "interval_contains_M": 2666177,
+   "share_interval_contains_M": 0.6356661319732666,
+   "outcomes": {
+    "O1": 2633250,
+    "O2": 1528127,
+    "inconclusive": 32927
+   },
+   "share_O1": 0.6278157234191895
+  },
+  "part_b_share": 0.30909,
+  "part_b_share_wilson95": [
+   0.30623319247720115,
+   0.3119614744174454
+  ],
+  "part_b_own_stream": {
+   "stream": 777001,
+   "method": "argsort of uniform keys, first 12 columns",
+   "share": 0.31085,
+   "share_O1": 0.29828,
+   "max_S_obs": 403
+  }
+ },
+ "tolerances": {
+  "recomputed fields": "relative and absolute 1e-09, integers exact",
+  "separate-stream Part B share": 0.01
+ },
+ "notes": [
+  "Matrix rebuilt from raw E1 JSON, not from the run record; methods with no E1 record are all-zero rows.",
+  "Class (a): E1 record present, status success, witness_baseline_size > 0, witness_baseline_empty false, num_alive > 0.",
+  "Part B replay uses the draw call the amendment's stream implies (default_rng(20261214), choice(34, 12, replace=False) per draw); the separate stream checks the share without that call.",
+  "Percentiles use numpy's default linear interpolation."
+ ],
+ "seconds": 21.7
+}

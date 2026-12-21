@@ -1,0 +1,5 @@
+{"step": "matrix loaded", "t": 1797081521.605164}
+{"part": "A", "step": "sweep", "t": 1797081522.593017}
+{"part": "A", "step": "checks", "t": 1797081527.146676}
+{"part": "B", "step": "draws", "t": 1797081529.024009}
+{"part": "B", "step": "summary", "t": 1797081529.167211}

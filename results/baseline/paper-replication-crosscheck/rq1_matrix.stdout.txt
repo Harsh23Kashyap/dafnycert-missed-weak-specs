@@ -1,0 +1,38 @@
+ground truth: 3323 weak, 587 strong (3910 methods, Sample excluded)
+clean subset (covered and error-free in ALL systems): 3570 methods
+
+ALL COVERED METHODS  (an error counts as a misclassification)
+
+system                      cover |  sure_w  heur_w |  sure_s  heur_s |   Err |    TP    FP    TN    FN |  MCC(all)
+-------------------------------------------------------------------------------------------------------------------
+veriequiv\_original        100.0% |       0    3195 |     453       0 |   262 |  3087   134   453   236 |     0.657
+proofPulse                 100.0% |       0    3040 |       0     805 |    65 |  2873   175   412   450 |     0.488
+dafnycert\_strong (ours)   100.0% |       0    3387 |     515       0 |     8 |  3315    72   515     8 |     0.918
+dafnycert (reduced ops)    100.0% |    3055     292 |     515      32 |    16 |  3286    61   526    37 |     0.900
+
+CLEAN SUBSET  (3570 methods every system covers without erroring)
+
+system                        TP    FP    TN    FN    sum | MCC(clean)
+----------------------------------------------------------------------
+veriequiv\_original         3017   106   447     0   3570 |      0.884
+proofPulse                  2639   154   399   378   3570 |      0.523
+dafnycert\_strong (ours)    3017    67   486     0   3570 |      0.927
+dafnycert (reduced ops)     3003    57   496    14   3570 |      0.923
+
+No `sure_*` verdict contradicts a validated certificate in any
+system: every FP/FN sits in the heuristic half of a column.
+
+MCC(all)   : every covered method; an error counts as a misclassification.
+MCC(clean) : the common subset all systems cover without erroring, so
+             the columns share one denominator and are comparable.
+Err        : crashed or exhausted its budget -- inconclusive at the SMT
+             level, and evidence neither of weakness nor of strength.
+
+strength disagreements: ours proves 42 that upstream does not (42 certified strong);
+  upstream proves 3 that ours does not (3 certified strong)
+  of those 3: 2 our harness fails to prove the equality postcondition, 1 exhaust Z3's resource budget, 0 other
+
+Whole-file ceiling: 143 files hold methods with different certified labels,
+  so 157 of 3910 methods (4.0%) are wrong for ANY file-level answer.
+  proofPulse classifies whole files, so its row cannot exceed 96.0% accuracy.
+timeout 600 python3 -B $A/rq1_matrix.py  0.50s user 0.27s system 56% cpu 1.362 total

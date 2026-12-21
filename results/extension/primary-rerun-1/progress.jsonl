@@ -1,0 +1,4 @@
+{"cohort": "selection_set", "step": "point estimates", "t": 1796785396.284557}
+{"cohort": "selection_set", "step": "bootstrap", "t": 1796785428.047571}
+{"cohort": "dafny_synthesis", "step": "point estimates", "t": 1796785452.2702022}
+{"cohort": "dafny_synthesis", "step": "bootstrap", "t": 1796785468.211659}

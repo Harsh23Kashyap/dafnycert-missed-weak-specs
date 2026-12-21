@@ -1,0 +1,361 @@
+{
+ "validator": "validate/validate_table5.py",
+ "record": "results/baseline/full-1/table5.json",
+ "inputs": {
+  "results/baseline/full-1/table5.json": "b32ab37d4bf2f3de8e8964f23a11fc24210986fcbdef9cc13b2935629610a422",
+  "results/dafnycert_20261004T081803/dafnycert_20261004T081803.json (artifact)": "2b68884bcbf7b76f26f8863d64e49b0bedc222bbbb5fb0aef2697b6ea7ad98bb",
+  "results/veriequiv_original_20261004T081813/veriequiv_original_20261004T081813.json (artifact)": "ee86a58a23df7d86b3a40a7617d14dcc972775d4f9cd32e72ea0be25e652f03b",
+  "results/proofPulse_20261004T081811/proofPulse_20261004T081811.json (artifact)": "e2b556f4bcf51ef747156be76516cbc51ca6b3c513b37c958863d874098f5b43",
+  "certificate files in 7 corpus folders": 3910
+ },
+ "passed": true,
+ "n_checks": 49,
+ "n_failed": 0,
+ "checks": [
+  {
+   "name": "n_truth recomputed",
+   "ok": true,
+   "detail": "3910 vs 3910"
+  },
+  {
+   "name": "truth_weak recomputed",
+   "ok": true,
+   "detail": "3323 vs 3323"
+  },
+  {
+   "name": "clean_subset recomputed",
+   "ok": true,
+   "detail": "3578 vs 3578"
+  },
+  {
+   "name": "same systems",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "DafnyCert weak_cert recomputed",
+   "ok": true,
+   "detail": "3055 vs 3055"
+  },
+  {
+   "name": "DafnyCert weak_heur recomputed",
+   "ok": true,
+   "detail": "292 vs 292"
+  },
+  {
+   "name": "DafnyCert strong_cert recomputed",
+   "ok": true,
+   "detail": "515 vs 515"
+  },
+  {
+   "name": "DafnyCert strong_heur recomputed",
+   "ok": true,
+   "detail": "32 vs 32"
+  },
+  {
+   "name": "DafnyCert tp recomputed",
+   "ok": true,
+   "detail": "3286 vs 3286"
+  },
+  {
+   "name": "DafnyCert fp recomputed",
+   "ok": true,
+   "detail": "61 vs 61"
+  },
+  {
+   "name": "DafnyCert tn recomputed",
+   "ok": true,
+   "detail": "526 vs 526"
+  },
+  {
+   "name": "DafnyCert fn recomputed",
+   "ok": true,
+   "detail": "21 vs 21"
+  },
+  {
+   "name": "DafnyCert unk_fp recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "DafnyCert unk_fn recomputed",
+   "ok": true,
+   "detail": "16 vs 16"
+  },
+  {
+   "name": "DafnyCert n recomputed",
+   "ok": true,
+   "detail": "3910 vs 3910"
+  },
+  {
+   "name": "DafnyCert mcc recomputed",
+   "ok": true,
+   "detail": "0.9003669689153074 vs 0.9003669689153074"
+  },
+  {
+   "name": "DafnyCert mcc_clean recomputed",
+   "ok": true,
+   "detail": "0.9226187834548188 vs 0.9226187834548188"
+  },
+  {
+   "name": "DafnyCert missing_from_run recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "VEB-Check weak_cert recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "VEB-Check weak_heur recomputed",
+   "ok": true,
+   "detail": "3195 vs 3195"
+  },
+  {
+   "name": "VEB-Check strong_cert recomputed",
+   "ok": true,
+   "detail": "453 vs 453"
+  },
+  {
+   "name": "VEB-Check strong_heur recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "VEB-Check tp recomputed",
+   "ok": true,
+   "detail": "3087 vs 3087"
+  },
+  {
+   "name": "VEB-Check fp recomputed",
+   "ok": true,
+   "detail": "108 vs 108"
+  },
+  {
+   "name": "VEB-Check tn recomputed",
+   "ok": true,
+   "detail": "453 vs 453"
+  },
+  {
+   "name": "VEB-Check fn recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "VEB-Check unk_fp recomputed",
+   "ok": true,
+   "detail": "26 vs 26"
+  },
+  {
+   "name": "VEB-Check unk_fn recomputed",
+   "ok": true,
+   "detail": "236 vs 236"
+  },
+  {
+   "name": "VEB-Check n recomputed",
+   "ok": true,
+   "detail": "3910 vs 3910"
+  },
+  {
+   "name": "VEB-Check mcc recomputed",
+   "ok": true,
+   "detail": "0.6569187302798762 vs 0.6569187302798762"
+  },
+  {
+   "name": "VEB-Check mcc_clean recomputed",
+   "ok": true,
+   "detail": "0.8837152541837714 vs 0.8837152541837714"
+  },
+  {
+   "name": "VEB-Check missing_from_run recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "ProofPulse weak_cert recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "ProofPulse weak_heur recomputed",
+   "ok": true,
+   "detail": "3040 vs 3040"
+  },
+  {
+   "name": "ProofPulse strong_cert recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "ProofPulse strong_heur recomputed",
+   "ok": true,
+   "detail": "805 vs 805"
+  },
+  {
+   "name": "ProofPulse tp recomputed",
+   "ok": true,
+   "detail": "2873 vs 2873"
+  },
+  {
+   "name": "ProofPulse fp recomputed",
+   "ok": true,
+   "detail": "167 vs 167"
+  },
+  {
+   "name": "ProofPulse tn recomputed",
+   "ok": true,
+   "detail": "412 vs 412"
+  },
+  {
+   "name": "ProofPulse fn recomputed",
+   "ok": true,
+   "detail": "393 vs 393"
+  },
+  {
+   "name": "ProofPulse unk_fp recomputed",
+   "ok": true,
+   "detail": "8 vs 8"
+  },
+  {
+   "name": "ProofPulse unk_fn recomputed",
+   "ok": true,
+   "detail": "57 vs 57"
+  },
+  {
+   "name": "ProofPulse n recomputed",
+   "ok": true,
+   "detail": "3910 vs 3910"
+  },
+  {
+   "name": "ProofPulse mcc recomputed",
+   "ok": true,
+   "detail": "0.4880764549305749 vs 0.4880764549305749"
+  },
+  {
+   "name": "ProofPulse mcc_clean recomputed",
+   "ok": true,
+   "detail": "0.5230130759057378 vs 0.5230130759057378"
+  },
+  {
+   "name": "ProofPulse missing_from_run recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "identity: tp+fp+tn+fn+unk = n_truth for every system",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: cert+heur columns = answered for every system",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "record's differences from the paper match the recomputation",
+   "ok": true,
+   "detail": "recomputed [('ProofPulse', 'mcc_clean'), (None, 'clean_subset')]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: DafnyCert and ProofPulse rows swapped",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "DafnyCert weak_cert recomputed",
+    "DafnyCert weak_heur recomputed",
+    "DafnyCert strong_cert recomputed",
+    "DafnyCert strong_heur recomputed"
+   ]
+  },
+  {
+   "name": "score change: DafnyCert MCC plus 0.0001",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "DafnyCert mcc recomputed"
+   ]
+  },
+  {
+   "name": "count change: VEB-Check tp minus 1",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "VEB-Check tp recomputed"
+   ]
+  },
+  {
+   "name": "membership change: clean subset 3578 to 3570",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "clean_subset recomputed"
+   ]
+  },
+  {
+   "name": "membership change: one paper difference dropped from the record",
+   "target": "record",
+   "rejected": true,
+   "caught_by": [
+    "record's differences from the paper match the recomputation"
+   ]
+  },
+  {
+   "name": "label flip: one certificate label flipped",
+   "target": "raw inputs",
+   "rejected": true,
+   "caught_by": [
+    "truth_weak recomputed",
+    "DafnyCert tp recomputed",
+    "DafnyCert fp recomputed",
+    "DafnyCert mcc recomputed"
+   ]
+  },
+  {
+   "name": "membership change: one certificate removed",
+   "target": "raw inputs",
+   "rejected": true,
+   "caught_by": [
+    "n_truth recomputed",
+    "truth_weak recomputed",
+    "clean_subset recomputed",
+    "DafnyCert weak_cert recomputed"
+   ]
+  },
+  {
+   "name": "label flip: one DafnyCert answer sure_weak to sure_strong",
+   "target": "raw inputs",
+   "rejected": true,
+   "caught_by": [
+    "DafnyCert weak_cert recomputed",
+    "DafnyCert strong_cert recomputed",
+    "DafnyCert tp recomputed",
+    "DafnyCert fn recomputed"
+   ]
+  }
+ ],
+ "benign_controls": [
+  {
+   "name": "JSON round trip",
+   "accepted": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "DafnyCert": 0.9003669689153074,
+   "VEB-Check": 0.6569187302798762,
+   "ProofPulse": 0.4880764549305749
+  },
+  "clean_subset": 3578,
+  "n_truth": 3910,
+  "differences_from_paper": [
+   "ProofPulse mcc_clean",
+   "corpus clean_subset"
+  ]
+ },
+ "notes": [
+  "The validation tests that the record is a faithful computation from the shipped runs. Differences from the printed Table 5 (clean subset 3,578 against 3,570, ProofPulse clean MCC 0.5230 against 0.5228) are reproduced here, not explained; their cause is not tested by this validator."
+ ]
+}

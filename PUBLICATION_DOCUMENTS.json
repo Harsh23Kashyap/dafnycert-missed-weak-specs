@@ -1,0 +1,17 @@
+{
+  "files": {
+    "AMENDMENT-2.md": {
+      "change": "workstation command paths only",
+      "original_sha256": "2c71f3753f8aaf7185279e655eb08ed53226672ca908cf5c9bb7ac46550dc1c4",
+      "release_sha256": "1516055b08f27404755ed92024256c7eb78915fdd4a130986f97c955542ace81"
+    },
+    "PROTOCOL.md": {
+      "change": "workstation command paths only",
+      "original_sha256": "adf850960cf022d5085cf219e0c43c7fd4d533d1a3a18cce3659c2203b1cf4f0",
+      "release_sha256": "6d35e3aca37ea51a6270a6d43bafc05c4a2141c872f4ca23db12ce1b1defe7a7"
+    }
+  },
+  "notice": "These exact pairs verify publication copies only. Original seals and documents are preserved, and are not resealed or revalidated by the publication-copy check.",
+  "schema": 1,
+  "scope": "path-redacted-protocol-documents"
+}

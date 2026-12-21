@@ -1,0 +1,68 @@
+{
+ "n_truth": 3910,
+ "truth_weak": 3323,
+ "clean_subset": 3578,
+ "rows": {
+  "VEB-Check": {
+   "weak_cert": 0,
+   "weak_heur": 3195,
+   "strong_cert": 453,
+   "strong_heur": 0,
+   "tp": 3087,
+   "fp": 108,
+   "tn": 453,
+   "fn": 0,
+   "unk_fp": 26,
+   "unk_fn": 236,
+   "n": 3910,
+   "mcc": 0.6569187302798762,
+   "mcc_clean": 0.8837152541837714,
+   "missing_from_run": 0
+  },
+  "ProofPulse": {
+   "weak_cert": 0,
+   "weak_heur": 3040,
+   "strong_cert": 0,
+   "strong_heur": 805,
+   "tp": 2873,
+   "fp": 167,
+   "tn": 412,
+   "fn": 393,
+   "unk_fp": 8,
+   "unk_fn": 57,
+   "n": 3910,
+   "mcc": 0.4880764549305749,
+   "mcc_clean": 0.5230130759057378,
+   "missing_from_run": 0
+  },
+  "DafnyCert": {
+   "weak_cert": 3055,
+   "weak_heur": 292,
+   "strong_cert": 515,
+   "strong_heur": 32,
+   "tp": 3286,
+   "fp": 61,
+   "tn": 526,
+   "fn": 21,
+   "unk_fp": 0,
+   "unk_fn": 16,
+   "n": 3910,
+   "mcc": 0.9003669689153074,
+   "mcc_clean": 0.9226187834548188,
+   "missing_from_run": 0
+  }
+ },
+ "differences_from_paper": [
+  {
+   "system": "ProofPulse",
+   "field": "mcc_clean",
+   "reported": 0.5228,
+   "ours": 0.523
+  },
+  {
+   "field": "clean_subset",
+   "reported": 3570,
+   "ours": 3578
+  }
+ ]
+}

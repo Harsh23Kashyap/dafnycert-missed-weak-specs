@@ -1,0 +1,8 @@
+{
+ "label": "amendment-2",
+ "sealed_at": "2026-12-12T18:48:39+0530",
+ "files": {
+  "AMENDMENT-2.md": "2c71f3753f8aaf7185279e655eb08ed53226672ca908cf5c9bb7ac46550dc1c4",
+  "scripts/run_amendment2.py": "1260684946bea08ea8d0d13cf0ca0c0c33caa42f9693328476c48c38a2dcf014"
+ }
+}

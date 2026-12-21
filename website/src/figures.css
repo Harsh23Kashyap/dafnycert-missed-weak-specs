@@ -1,0 +1,28 @@
+/* Figure marks take the page tokens through classes, so both themes recolour them. Sizes are real pixels. */
+.t-found { fill: var(--witness); stroke: var(--slate); stroke-width: 1; }
+.t-read { fill: var(--witness); stroke: var(--slate); stroke-width: 2.25; }
+.t-missed { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.t-bracket { stroke: var(--slate); stroke-width: 2.5; stroke-linecap: round; }
+.t-est { fill: var(--slate); }
+.t-axis { stroke: var(--ink); stroke-width: 1; }
+.t-grid { stroke: var(--line); stroke-width: 1; }
+.t-truth { stroke: var(--ink); stroke-width: 2; }
+.t-reach { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.t-ci { stroke: var(--slate); stroke-width: 2.5; stroke-linecap: round; }
+.t-band { fill: color-mix(in srgb, var(--witness) 60%, transparent); }
+.t-dot { fill: var(--slate); stroke: var(--bg); stroke-width: 2; }
+.t-ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.t-stem { stroke: color-mix(in srgb, var(--witness) 80%, transparent); stroke-width: 6; stroke-linecap: round; }
+.t-bar { fill: var(--witness); stroke: var(--slate); stroke-width: 1; }
+.t-base { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.t-line-det { fill: none; stroke: var(--slate); stroke-width: 2.5; stroke-linejoin: round; }
+.t-line-est { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; stroke-linejoin: round; }
+.t-label { fill: var(--muted); font-family: var(--font-display); font-size: 13px; }
+.t-row { fill: var(--ink); font-family: var(--font-display); font-size: 16px; font-weight: 500; }
+.t-note { fill: var(--ink); font-family: var(--font-display); font-size: 16px; }
+.t-strong { font-weight: 500; font-size: 20px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* dark: slate equals the accent, so "found by the search" takes the accent mixed into the ground (#728390, 3.3:1 on the dark lit frame)
+   and the 1-or-2 columns Chao2 reads keep the full accent */
+:root[data-theme="dark"] .t-found { fill: color-mix(in srgb, var(--witness) 62%, var(--p-bg)); stroke: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t-found { fill: color-mix(in srgb, var(--witness) 62%, var(--p-bg)); stroke: none; } }

@@ -1,0 +1,256 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": [
+    "dafnycert-unseen-prefs"
+  ],
+  "steps": [
+    {
+      "name": "set A to the deployed 12 operators",
+      "actions": [
+        {
+          "click": "#edit-a"
+        },
+        {
+          "click": "[data-preset=deployed]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#toggles-legend",
+            "set A \\(12 of 34 on\\)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "method rows count against the deployed 12 after the preset",
+      "actions": [],
+      "expect": [
+        {
+          "text": [
+            "#cases .case__n >> nth=0",
+            "^[0-9]+ of 12$"
+          ]
+        },
+        {
+          "text": [
+            "#cases .case__n >> nth=-1",
+            "^[0-9]+ of 12$"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "set A back to all operators gives the headline estimate",
+      "actions": [
+        {
+          "click": "[data-preset=all]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#toggles-legend",
+            "34 of 34 on"
+          ]
+        },
+        {
+          "text": [
+            "#cmp",
+            "6\\.9 \\(1\\.9 to 25\\.5\\)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "toggle one operator off",
+      "actions": [
+        {
+          "click": ".tog >> nth=0"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#toggles-legend",
+            "33 of 34 on"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "missed filter lists the 27 missed methods",
+      "actions": [
+        {
+          "click": "[data-preset=all]"
+        },
+        {
+          "click": "[data-filter=missed]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#case-count",
+            "^27 of 491"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a search with no match shows the empty state",
+      "actions": [
+        {
+          "fill": [
+            "#case-search",
+            "no-such-method-xyz"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#cases-empty"
+        },
+        {
+          "count": [
+            "#evidence-title",
+            0
+          ]
+        },
+        {
+          "count": [
+            "#cases[aria-activedescendant]",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "show all methods clears the empty state",
+      "actions": [
+        {
+          "click": "#cases-reset"
+        }
+      ],
+      "expect": [
+        {
+          "hidden": "#cases-empty"
+        }
+      ]
+    },
+    {
+      "name": "open a case shows its operator row",
+      "actions": [
+        {
+          "click": "#cases li >> nth=0"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#ev-file",
+            "\\.dfy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clearing a set explains the two-operator minimum",
+      "actions": [
+        {
+          "click": "#edit-b"
+        },
+        {
+          "click": "[data-preset=none]"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#cmp-msg",
+            "at least 2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "switch to the Dafny-Synthesis cohort",
+      "actions": [
+        {
+          "select": [
+            "#cohort",
+            "dafny_synthesis"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#case-count",
+            "of 218 methods"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "theme toggle switches to dark",
+      "actions": [
+        {
+          "click": "#theme"
+        }
+      ],
+      "expect": [
+        {
+          "count": [
+            "html[data-theme=dark]",
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open the limits disclosure",
+      "actions": [
+        {
+          "click": "#limits details:nth-of-type(5) summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#limits details:nth-of-type(5) p"
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "Showing all"
+        ]
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "paused"
+        ]
+      }
+    ]
+  },
+  "export": {
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file}"
+  },
+  "colorSchemes": [
+    "dark"
+  ],
+  "minTabStops": 5
+}

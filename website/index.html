@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>DafnyCert reproduction study: estimating missed weak specifications</title>
+  <meta name="description" content="A reproduction of DafnyCert's Table 5 from its released runs, and a test of whether the mutation search's own records can estimate how many weak specifications it misses.">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <meta name="theme-color" content="#fcfaf8">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DafnyCert study: estimating missed weak specifications">
+  <meta property="og:description" content="Table 5 replayed from the released runs, and a capture-recapture estimate of the weak specifications the mutation search misses.">
+  <meta property="og:image" content="share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/epilogue-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/vendor/taste/system.css">
+  <link rel="stylesheet" href="/vendor/taste/ui/cards.css">
+  <link rel="stylesheet" href="/vendor/taste/motion/motion.css">
+  <link rel="stylesheet" href="/vendor/taste/layout/layout.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('dafnycert-unseen-prefs')||'{}').theme;if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="/vendor/taste/moments/moments.js">
+  <link rel="modulepreload" href="/vendor/taste/moments/lib.js">
+  <link rel="modulepreload" href="/vendor/taste/moments/word-highlight/moment.js">
+</head>
+<body>
+<!-- type: product, site-kind tech (a reproduction study with its own estimator bench)
+     deal: hero split, nav nav-mega, close close-type, footer footer-columns, rhythm surface-pairs, buttons solid, mark wordmark, ground sky
+     moments: word-highlight in #statement -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">DafnyCert study</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#paper">Paper</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#study">Study <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">The paper</p>
+              <a href="#paper">Table 5 replay<span>Counts and MCC from released runs</span></a>
+              <a href="#limits">Methods and limits<span>Labels, sources, what did not run</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Our study</p>
+              <a href="#study">Missed weak specifications<span>Capture-recapture on the operators</span></a>
+              <a href="#sweep">Operator-set sweep<span>Chao2 over every superset of the deployed set</span></a>
+              <a href="#bench">Estimator bench<span>Pick operators, compare, export</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#bench">
+              <div class="panel menu-tally" aria-hidden="true"><svg viewBox="0 0 240 120"><g class="t-found"><rect x="96" y="70" width="12" height="12" rx="2"/><rect x="112" y="70" width="12" height="12" rx="2"/><rect x="96" y="54" width="12" height="12" rx="2"/><rect x="144" y="70" width="12" height="12" rx="2"/><rect x="160" y="70" width="12" height="12" rx="2"/><rect x="144" y="54" width="12" height="12" rx="2"/><rect x="160" y="54" width="12" height="12" rx="2"/><rect x="144" y="38" width="12" height="12" rx="2"/></g><g class="t-missed"><rect x="40" y="70" width="12" height="12" rx="2"/><rect x="56" y="70" width="12" height="12" rx="2"/><rect x="40" y="54" width="12" height="12" rx="2"/><rect x="56" y="54" width="12" height="12" rx="2"/><rect x="40" y="38" width="12" height="12" rx="2"/></g></svg></div>
+              <span class="t-card">Estimator bench</span>
+              <span class="t-small muted">Rebuild the estimate for any operator set</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#bench">Bench</a></div>
+      <div class="nav__item"><a class="nav__link" href="#limits">Limits</a></div>
+    </nav>
+    <div class="nav__actions">
+      <button class="theme-btn" id="theme" type="button" aria-label="Switch to the dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <a class="btn btn--primary" href="#bench">Try the estimator</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">DafnyCert reproduction study: what it misses</h1>
+          <p class="t-lead hero__lead">We replayed the paper's released runs and matched its Table 5, then tested whether the mutation search's own records can estimate how many weak specifications it misses.</p>
+          <p class="hero__finding">On the <span data-claim="C1">491</span>-method Selection Set the search finds a witness for <span data-claim="C1">404</span> of <span data-claim="C1">431</span> weak methods and misses <span data-claim="C1">27</span>. From those same detections, Chao2 estimates <span data-claim="C3">6.9</span> unseen with all <span data-claim="C3">34</span> operators and <span data-claim="C8">26.9</span> with the <span data-claim="C8">12</span> the tool deploys.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#bench">Try the estimator<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#paper">Read the replay</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Table 5 counts matched</dt><dd><span data-claim="C13">30</span> of <span data-claim="C13">30</span></dd></div>
+            <div><dt>Weak methods missed</dt><dd><span data-claim="C1">27</span> of <span data-claim="C1">431</span></dd></div>
+            <div><dt>Chao2, <span data-claim="C8">34</span> or <span data-claim="C8">12</span> operators</dt><dd><span data-claim="C3">6.9</span> or <span data-claim="C8">26.9</span></dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual frame frame--fill span-6 start-7 tally-frame">
+          <div class="seg tally-switch" role="group" aria-label="Operators counted as capture occasions"><button type="button" data-hero-view="all" aria-pressed="true">All <span data-claim="C2">34</span> operators</button><button type="button" data-hero-view="deployed" aria-pressed="false">Deployed <span data-claim="C8">12</span></button></div>
+          <div class="tally" data-tally="hero" role="img" aria-label="Capture tally: each certified-weak method is a square, stacked by how many of the 34 operators found a witness for it. 27 sit hollow in the zero column. The Chao2 bracket on that column runs from 1.9 to 25.5 with its estimate at 6.9."></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface statement" id="statement" data-moment="word-highlight" aria-label="What the estimate sees">
+    <div class="wrap">
+      <p class="t-label">What the estimate sees on the Selection Set, by operator set</p>
+      <p class="mo-wh__text" role="group">The same <strong>404</strong> detections give a Chao2 estimate of <strong>6.9</strong> missed weak specifications with all 34 operators and <strong>26.9</strong> with the 12 the tool deploys. The search missed 27.</p>
+    </div>
+  </section>
+
+  <section class="section" id="paper" aria-labelledby="paper-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="paper-h">Table 5 on <span data-claim="C13">3,910</span> methods, replayed. <span class="muted">Every reported count matches.</span></h2>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="span-6 copy">
+          <p>DafnyCert labels each Dafny method's specification weak or strong and backs the label with a certificate. A weak label comes with a witness: a mutated specification that still verifies yet changes the answer on an admissible input. A strong label comes with a proof.</p>
+          <p>The paper compares it with VEB-Check and ProofPulse on <span data-claim="C13">3,910</span> methods, <span data-claim="C13">3,323</span> of them certified weak, with weak as the positive class and MCC as the score. We wrote a scorer from the paper's definitions, then re-scored the runs it ships.</p>
+          <p>All <span data-claim="C13">30</span> reported counts match exactly, among them DafnyCert TP <span data-claim="C13">3,286</span>, FP <span data-claim="C13">61</span>, TN <span data-claim="C13">526</span>, FN <span data-claim="C13">21</span> and <span data-claim="C13">16</span> unanswered weak methods. DafnyCert certifies <span data-claim="C15">3,570</span> of <span data-claim="C15">3,910</span> methods (<span data-claim="C15">91.3%</span>), as reported. With the artifact's own clean-subset filter, which drops <span data-claim="C17">8</span> methods with error records, the clean-subset MCC matches too.</p>
+        </div>
+        <figure class="frame frame--fill span-6 start-7 chart-frame">
+          <div class="mcc" data-mcc role="img" aria-label="MCC for DafnyCert, VEB-Check and ProofPulse, paper against replay. All methods: 0.9004, 0.6569 and 0.4881 in both. Clean subset of 3,570 methods: 0.9226, 0.8837 and 0.5228 in both."></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="study" aria-labelledby="study-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="study-h">Missed weak specifications on the <span data-claim="C1">491</span>-method Selection Set. <span class="muted">The answer depends on the operator set.</span></h2>
+        </div>
+        <div class="grid grid--top fill">
+          <div class="span-6 copy">
+            <p>We treat each mutation operator as one capture occasion: an operator catches a method when one of its mutants gets a witness. Capture-recapture then estimates how many weak methods no operator caught, from how many were caught by exactly one or two.</p>
+            <p>The search catches <span data-claim="C2">0</span> methods certified strong. Of the <span data-claim="C5">27</span> it misses, <span data-claim="C5">10</span> are in class (a) of that one run (an E1 record, admissible inputs, a live mutant) and <span data-claim="C5">17</span> are not. With all <span data-claim="C6">34</span> operators the Chao2 interval holds the <span data-claim="C5">10</span> and stays below <span data-claim="C3">27</span>: outcome <span data-claim="C6">O2</span> of the locally hash-sealed protocol.</p>
+            <p>Scored with the same rubric, the sealed <span data-claim="C22">12</span>-operator measure is <span data-claim="C22">O1</span>: its interval holds <span data-claim="C22">27</span>. The two sealed measurements disagree, so this study does not settle the hypothesis. Every interval here is nominal and conditional on the operator set.</p>
+          </div>
+          <figure class="frame frame--fill span-6 start-7 chart-frame">
+            <div class="ruler" data-ruler="selection_set" role="img" aria-label="Estimator ruler: each estimator's unseen count on a 0 to 30 axis, beside the 27 methods missed and the 10 the search could reach. Chao2 6.9 with interval 1.9 to 25.5, iChao2 8.8, first-order jackknife 12.6 with bootstrap 5.8 to 20.4, second-order jackknife 15.7, reporting nothing 0."></div>
+          </figure>
+        </div>
+      </div>
+      <div class="grid grid--top">
+        <article class="card card--open span-4">
+          <h3>Deployed <span data-claim="C8">12</span> operators: Chao2 <span data-claim="C8">26.9</span>, outcome <span data-claim="C22">O1</span></h3>
+          <p>The same <span data-claim="C8">404</span> detections give Chao2 <span data-claim="C8">26.9</span> (nominal <span data-claim="C8">95%</span> <span data-claim="C8">12.0</span> to <span data-claim="C8">60.2</span>) and first-order jackknife <span data-claim="C8">34.8</span>, as single-operator detections rise from <span data-claim="C8">13</span> to <span data-claim="C8">38</span>.</p>
+          <div class="panel"><div class="mini" data-mini="deployed" role="img" aria-label="Tally of the Selection Set with only the 12 deployed operators: 27 hollow in the zero column, Chao2 26.9 with interval 12.0 to 60.2."></div></div>
+        </article>
+        <article class="card card--open span-4">
+          <h3>Dafny-Synthesis cohort, <span data-claim="C9">218</span> methods</h3>
+          <p><span data-claim="C9">50</span> of <span data-claim="C9">51</span> weak methods are detected and <span data-claim="C9">1</span> is missed. Chao2 is <span data-claim="C9">0</span>, interval <span data-claim="C9">0</span> to <span data-claim="C9">0</span> (outcome <span data-claim="C9">O3</span>), which excludes the one real miss.</p>
+          <div class="panel"><div class="mini" data-mini="dafny_synthesis" role="img" aria-label="Tally of the Dafny-Synthesis cohort: 51 weak methods, 1 hollow in the zero column, Chao2 0."></div></div>
+        </article>
+        <article class="card card--open span-4">
+          <h3>Estimator error at <span data-claim="C21">34</span> operators</h3>
+          <p>The first-order jackknife errs by <span data-claim="C21">14.4</span>, <span data-claim="C21">5.7</span> less than Chao2 and outside the sealed tie margin of <span data-claim="C21">3</span>. Reporting nothing errs by <span data-claim="C7">27</span>.</p>
+          <div class="panel"><div class="errbars" data-errbars role="img" aria-label="Absolute error against the 27 missed: reporting nothing 27, Chao2 20.1, iChao2 18.2, first-order jackknife 14.4, second-order jackknife 11.3."></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sweep" aria-labelledby="sweep-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sweep-h">Chao2 across <span data-claim="C23">4,194,304</span> operator sets on the Selection Set. <span class="muted">Each set contains the deployed <span data-claim="C23">12</span>.</span></h2>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="span-6 copy">
+          <p>AMENDMENT-2, hash-sealed before it ran, scores every operator set that contains the deployed <span data-claim="C23">12</span> and lies inside the <span data-claim="C23">34</span>. Each keeps all <span data-claim="C23">404</span> detections and the <span data-claim="C23">27</span> missed, yet Chao2 runs from <span data-claim="C23">3.5</span> to <span data-claim="C23">37.2</span>. The interval holds <span data-claim="C23">27</span> in <span data-claim="C23">63.6%</span> of the sets, from <span data-claim="C23">100%</span> at <span data-claim="C23">12</span> operators to <span data-claim="C23">0%</span> at <span data-claim="C23">34</span>.</p>
+          <p>Random sets of <span data-claim="C25">12</span> are not covers: none of <span data-claim="C25">100,000</span> draws keeps all <span data-claim="C25">404</span> detections, and the interval holds a draw's own missed count in <span data-claim="C25">30.9%</span> (Wilson <span data-claim="C25">95%</span> <span data-claim="C25">30.6%</span> to <span data-claim="C25">31.2%</span>). So the deployed set's <span data-claim="C25">O1</span> comes from the chosen cover itself.</p>
+        </div>
+        <figure class="frame span-6 start-7 chart-frame sweep-frame">
+          <div class="sweep" data-sweep role="img" aria-label="Chao2 by operator-set size over the 4,194,304 sets that contain the deployed 12: the estimate falls from 26.9 at 12 operators to 6.9 at 34, against the 27 missed, and the share of sets whose interval holds 27 falls from 100% to 0%."></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2 ground-surface" id="bench" aria-labelledby="bench-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="bench-h">Estimator bench for the shipped E1 records. <span class="muted">Pick two operator sets and compare.</span></h2>
+        </div>
+        <p id="status" role="status" aria-live="polite" aria-busy="true" class="status">Loading the saved records</p>
+        <div id="error" class="error" role="alert" hidden>
+          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> The saved records did not load, so the bench and the figures are empty. Check the connection, then retry.</p>
+          <button id="retry" class="btn btn--secondary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Retry loading</button>
+        </div>
+        <div id="app" class="grid grid--top fill bench__row ui ui-bench" hidden></div>
+      </div>
+      <div id="app2" class="grid grid--top bench__row ui ui-bench" hidden></div>
+    </div>
+  </section>
+
+  <section class="section desk-only" id="playback" aria-labelledby="playback-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="playback-h">Bench playback for set A. <span class="muted">Operators enter one at a time.</span></h2>
+      </div>
+      <div id="app3" class="grid grid--top fill" hidden></div>
+    </div>
+  </section>
+
+  <section class="section" id="limits" style="--hm: 2" aria-labelledby="limits-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="limits-h">Methods and limits of this DafnyCert study. <span class="muted">What ran and what did not.</span></h2>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="span-6 limits-col">
+          <div class="disclosures">
+            <details>
+              <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg>What the application does</summary>
+              <p>The bench loads one row per certified method from the shipped E1 records: which operators produced a mutant, which produced a witness, the run status, the admissible inputs and the live mutants. It rebuilds the Chao2, iChao2 and jackknife estimates for any operator set, compares two sets, replays the operators one at a time and exports an estimate record that <code>tools/check_export.py</code> recomputes from the same data. A subset replays the records with fewer operators. It does not rerun the search.</p>
+            </details>
+            <details>
+              <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>What we extended and measured</summary>
+              <p>The paper does not estimate what its weakness search misses. We fixed a capture-recapture test in a locally hash-sealed protocol before running it: the mutation operators are capture occasions, the estimate uses only the search's own records, and the certificates supply the true count of missed weak methods to score it against. On the Selection Set the <span data-claim="C6">34</span>-operator primary endpoint is <span data-claim="C6">O2</span>. Scored with the same rubric, the sealed <span data-claim="C22">12</span>-operator measure is <span data-claim="C22">O1</span>, which the protocol says refutes the hypothesis, so the two sealed measurements disagree. AMENDMENT-2 then swept the operator set; a held-out Transfer Set test (<span data-claim="C27">240</span> misses) could not run, because <span data-claim="C27">2,922</span> of <span data-claim="C27">3,355</span> shipped <span data-claim="C27">12</span>-operator records stop at the first confirmed witness.</p>
+            </details>
+            <details>
+              <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></svg>What we reproduced</summary>
+              <p>Table 5 by replaying the released outputs: all <span data-claim="C13">30</span> reported counts and the three MCC values over all methods match. Our first clean subset held <span data-claim="C16">3,578</span> methods. The artifact's own <code>rq1_matrix.py</code>, run here, also reads its <code>dafnycert_strong</code> run and drops the <span data-claim="C17">8</span> methods with error records there; with that filter the subset is <span data-claim="C17">3,570</span> and all three clean-subset MCC values match to <span data-claim="C16">4</span> decimals. On the <span data-claim="C18">218</span> Dafny-Synthesis methods the scorer matches the shipped automatic counts (<span data-claim="C18">160</span> strong, <span data-claim="C18">50</span> weak, <span data-claim="C18">8</span> uncertified) and gives MCC <span data-claim="C18">0.9513</span>, <span data-claim="C18">0.7631</span> and <span data-claim="C18">0.3846</span>. The paper reports no per-dataset rows.</p>
+            </details>
+            <details>
+              <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg>Methods</summary>
+              <p>Occasions are the operators that generated a mutant in the cohort. A method is caught by an operator when one of that operator's mutants has a witness in the E1 run (every operator, no early stop). Chao2 is the bias-corrected form with Chao's log-normal interval. iChao2 follows Chiu, Wang, Walther and Chao (2014), the jackknives Burnham and Overton (1978). The bootstrap resamples whole source files. On Dafny-Synthesis the second-order jackknife is cut at <span data-claim="C10">0</span>, a post hoc convention the protocol does not state. Its raw value is <span data-claim="C10">-3.56</span>. Cut, its error is <span data-claim="C10">1.0</span>. Uncut, it would be <span data-claim="C10">4.56</span>.</p>
+            </details>
+            <details>
+              <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Limits</summary>
+              <p>Capture-recapture assumes a closed population and independent occasions. Operators share inputs, so they are not independent. Every interval on this page is nominal and conditional on the chosen operator set and the capture model: the file-cluster bootstrap does not carry dependence between operators, and its <span data-claim="C4">5</span> resampling streams resample one fixed search. In the development-slice simulation (<code>src/power_sim.py</code>, <span data-claim="C19">300</span> replicates per setting), heterogeneity alone put the Chao2 interval below the truth in <span data-claim="C19">13%</span> to <span data-claim="C19">36%</span> of replicates. There is one primary cohort, with <span data-claim="C5">27</span> misses in <span data-claim="C1">298</span> files. The witness search was not rerun; its shipped records are taken as data.</p>
+            </details>
+            <details>
+              <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z"/><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193"/><circle cx="10.5" cy="6.5" r=".5"/></svg>Evidence labels and sources</summary>
+              <p>Each claim carries one label in the study's claims file: clean rerun (the extension and AMENDMENT-2), released-output replay (Table 5), actual local execution (the artifact's clean-subset script), separately implemented local validation (the second implementations), authored diagnostic (the simulation and the scope of the intervals) and unrun (the certificate recheck and the Transfer Set test). Paper: Silva, Amaral, Martins and Mendes, "DafnyCert: Certifying Specification Strength in Dafny", arXiv:2611.15548 (version 1). Artifact: Zenodo 10.5281/zenodo.23326759, MIT licence. The word-highlight moment and the page system come from taste-skill 2.5.1 (MIT). Icons: Lucide (ISC). Fonts: Epilogue and Spectral (SIL Open Font License 1.1). No model-generated text is shown: the bench shows only file names, method names and operator codes.</p>
+            </details>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--secondary" href="https://doi.org/10.5281/zenodo.23326759">Open the released artifact</a>
+          </div>
+        </div>
+        <div class="frame frame--fill span-6 start-7 ledger-frame">
+          <ul class="ledger" aria-label="Checks on this study">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></svg><span class="ledger__n"><span data-claim="C13">30</span> of <span data-claim="C13">30</span></span><span class="ledger__t">Table 5 counts matched in the replay</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg><span class="ledger__n"><span data-claim="C11">126</span> of <span data-claim="C11">126</span></span><span class="ledger__t">checks on the primary run by a second implementation</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span class="ledger__n"><span data-claim="C26">34</span> of <span data-claim="C26">34</span></span><span class="ledger__t">checks on AMENDMENT-2, matrix rebuilt from raw E1 JSON</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg><span class="ledger__n"><span data-claim="C12">3,304</span> fields</span><span class="ledger__t">compared in a clean rerun, <span data-claim="C12">0</span> differences</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z"/><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193"/><circle cx="10.5" cy="6.5" r=".5"/></svg><span class="ledger__n"><span data-claim="C17">8</span> methods</span><span class="ledger__t">dropped by the artifact's own clean-subset filter, now applied</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 2 20 20"/><path d="M8.35 2.69A10 10 0 0 1 21.3 15.65"/><path d="M19.08 19.08A10 10 0 1 1 4.92 4.92"/></svg><span class="ledger__n"><span data-claim="C20">4,401</span> certificates</span><span class="ledger__t">not yet rechecked with the artifact's validator</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Try the estimator on the shipped records</h2>
+        <p>The bench runs in your browser and exports a record that a bundled checker recomputes from the same data.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#bench">Try the estimator<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top">DafnyCert study</a>
+          <p class="footer__lede">A reproduction of DafnyCert's Table 5 and a capture-recapture test of its weakness search.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Paper</h3><ul><li><a href="#paper">Table 5 replay</a></li><li><a href="https://arxiv.org/abs/2611.15548">arXiv record</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Study</h3><ul><li><a href="#study">Missed specs</a></li><li><a href="#sweep">Sweep</a></li><li><a href="#bench">Bench</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Sources</h3><ul><li><a href="#limits">Methods</a></li><li><a href="https://doi.org/10.5281/zenodo.23326759">Artifact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>An independent study of DafnyCert: Certifying Specification Strength in Dafny; not affiliated with or endorsed by its authors.</span>
+      </div>
+    </div>
+  </div>
+<p><a href="%BASE_URL%source/">Download the source and saved evidence</a></p>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+<script type="module" src="/vendor/taste/system.js"></script>
+<script type="module" src="/vendor/taste/motion/motion.js"></script>
+<script type="module" src="/vendor/taste/layout/layout.js"></script>
+</body>
+</html>

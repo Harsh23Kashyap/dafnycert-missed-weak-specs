@@ -1,0 +1,55 @@
+{
+ "n_truth": 218,
+ "truth_weak": 51,
+ "clean_subset": 214,
+ "rows": {
+  "VEB-Check": {
+   "weak_cert": 0,
+   "weak_heur": 71,
+   "strong_cert": 143,
+   "strong_heur": 0,
+   "tp": 51,
+   "fp": 20,
+   "tn": 143,
+   "fn": 0,
+   "unk_fp": 4,
+   "unk_fn": 0,
+   "n": 218,
+   "mcc": 0.7630697537589839,
+   "mcc_clean": 0.7938347939700772,
+   "missing_from_run": 0
+  },
+  "ProofPulse": {
+   "weak_cert": 0,
+   "weak_heur": 16,
+   "strong_cert": 0,
+   "strong_heur": 202,
+   "tp": 13,
+   "fp": 3,
+   "tn": 164,
+   "fn": 38,
+   "unk_fp": 0,
+   "unk_fn": 0,
+   "n": 218,
+   "mcc": 0.3846291208414206,
+   "mcc_clean": 0.38309989838271674,
+   "missing_from_run": 0
+  },
+  "DafnyCert": {
+   "weak_cert": 50,
+   "weak_heur": 5,
+   "strong_cert": 160,
+   "strong_heur": 3,
+   "tp": 51,
+   "fp": 4,
+   "tn": 163,
+   "fn": 0,
+   "unk_fp": 0,
+   "unk_fn": 0,
+   "n": 218,
+   "mcc": 0.9513477818698008,
+   "mcc_clean": 0.9510612852604448,
+   "missing_from_run": 0
+  }
+ }
+}

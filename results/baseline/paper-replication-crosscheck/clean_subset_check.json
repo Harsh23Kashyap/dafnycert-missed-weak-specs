@@ -1,0 +1,67 @@
+{
+ "our_clean_subset": 3578,
+ "after_dafnycert_strong_filter": 3570,
+ "dropped": [
+  {
+   "relativePath": "veribench_Hard/task_id_2277_weak.dfy",
+   "method": "ClosestNode",
+   "truth": "weak",
+   "dafnycert_strong_status": "error",
+   "dafnycert_strong_answer": "error"
+  },
+  {
+   "relativePath": "veribench_Hard/task_id_2277_weak.dfy",
+   "method": "FillDist",
+   "truth": "weak",
+   "dafnycert_strong_status": "error",
+   "dafnycert_strong_answer": "error"
+  },
+  {
+   "relativePath": "veribench_Hard/task_id_2277_weak.dfy",
+   "method": "FindClosest",
+   "truth": "weak",
+   "dafnycert_strong_status": "error",
+   "dafnycert_strong_answer": "error"
+  },
+  {
+   "relativePath": "veribench_Hard/task_id_2479_weak.dfy",
+   "method": "ComputeSubtreeSums",
+   "truth": "weak",
+   "dafnycert_strong_status": "error",
+   "dafnycert_strong_answer": "error"
+  },
+  {
+   "relativePath": "veribench_Hard/task_id_2479_weak.dfy",
+   "method": "MaxXor",
+   "truth": "weak",
+   "dafnycert_strong_status": "error",
+   "dafnycert_strong_answer": "error"
+  },
+  {
+   "relativePath": "veribench_Hard/task_id_3093_weak.dfy",
+   "method": "StringIndices",
+   "truth": "weak",
+   "dafnycert_strong_status": "error",
+   "dafnycert_strong_answer": "error"
+  },
+  {
+   "relativePath": "veribench_Medium/task_id_1268_weak.dfy",
+   "method": "SuggestedProducts",
+   "truth": "weak",
+   "dafnycert_strong_status": "error",
+   "dafnycert_strong_answer": "error"
+  },
+  {
+   "relativePath": "veribench_Medium/task_id_3291_weak.dfy",
+   "method": "MinValidStrings",
+   "truth": "weak",
+   "dafnycert_strong_status": "error",
+   "dafnycert_strong_answer": "error"
+  }
+ ],
+ "mcc_clean_on_filtered": {
+  "VEB-Check": 0.8836755907242755,
+  "ProofPulse": 0.522778012407151,
+  "DafnyCert": 0.9225889507851162
+ }
+}

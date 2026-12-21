@@ -1,0 +1,10 @@
+# Structural numbers on the page that are not study results: citation years, identifiers and version numbers
+# Burnham and Overton (1978), Chiu, Wang, Walther and Chao (2014)
+1978
+2014
+# arXiv identifier and Zenodo DOI prefix
+2611.15548
+10.5281
+# taste-skill 2.5.1 and SIL Open Font License 1.1
+2.5
+1.1

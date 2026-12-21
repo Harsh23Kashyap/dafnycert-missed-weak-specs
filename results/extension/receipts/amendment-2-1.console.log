@@ -1,0 +1,2 @@
+{"A_share_O1": 0.6278157234191895, "A_operator_set_dependent": false, "B_share_contains_own_M": 0.30909, "B_property_of_chosen_cover": true}
+{"deployed_12": {"T": 12, "Q1": 38, "Q2": 23, "chao2_unseen": 26.850694444444443, "chao2_lognormal_lo": 11.967394336996795, "chao2_lognormal_hi": 60.24367308764088, "jack1_unseen": 34.833333333333336, "outcome": "O1"}, "all_34": {"T": 34, "Q1": 13, "Q2": 10, "chao2_unseen": 6.88235294117647, "chao2_lognormal_lo": 1.859409499013992, "chao2_lognormal_hi": 25.474099186885987, "jack1_unseen": 12.617647058823529, "outcome": "O2"}}

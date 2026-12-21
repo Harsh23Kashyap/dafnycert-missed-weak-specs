@@ -1,0 +1,226 @@
+{
+ "pairs": [
+  {
+   "name": "light: body text on paper",
+   "fg": "#24201b",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: body text on proof surface",
+   "fg": "#24201b",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light: secondary text on paper",
+   "fg": "#605a53",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: secondary text on proof surface",
+   "fg": "#605a53",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light: link on paper",
+   "fg": "#3c6481",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light: link on proof surface",
+   "fg": "#3c6481",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light: primary button label on witness blue",
+   "fg": "#24201b",
+   "bg": "#a9c8df",
+   "kind": "text"
+  },
+  {
+   "name": "light: primary button border on paper",
+   "fg": "#24201b",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on paper",
+   "fg": "#3c6481",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on proof surface",
+   "fg": "#3c6481",
+   "bg": "#f6f3f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light: square outline on paper",
+   "fg": "#3c6481",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: square outline against witness fill",
+   "fg": "#3c6481",
+   "bg": "#a9c8df",
+   "kind": "ui"
+  },
+  {
+   "name": "light: hollow square stroke on paper",
+   "fg": "#24201b",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: toggle border on proof surface",
+   "fg": "#605a53",
+   "bg": "#f6f3f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light: statement half ink on paper (large text)",
+   "fg": "#908d89",
+   "bg": "#fcfaf8",
+   "kind": "large-text"
+  },
+  {
+   "name": "dark: body text on ground",
+   "fg": "#fcfaf8",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: body text on surface",
+   "fg": "#fcfaf8",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: secondary text on ground",
+   "fg": "#aaa39d",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: secondary text on surface",
+   "fg": "#aaa39d",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: link on ground",
+   "fg": "#a9c8df",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark: link on surface",
+   "fg": "#a9c8df",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: primary button label on witness blue",
+   "fg": "#17130f",
+   "bg": "#a9c8df",
+   "kind": "text"
+  },
+  {
+   "name": "dark: primary button fill on ground",
+   "fg": "#a9c8df",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on ground",
+   "fg": "#a9c8df",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on surface",
+   "fg": "#a9c8df",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: witness square on ground",
+   "fg": "#a9c8df",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: hollow square stroke on ground",
+   "fg": "#fcfaf8",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: toggle border on surface",
+   "fg": "#aaa39d",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: statement half ink on ground (large text)",
+   "fg": "#8a857f",
+   "bg": "#17130f",
+   "kind": "large-text"
+  },
+  {
+   "name": "light: primary button label on slate",
+   "fg": "#fcfaf8",
+   "bg": "#3c6481",
+   "kind": "text"
+  },
+  {
+   "name": "light: primary button fill on paper",
+   "fg": "#3c6481",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light: chart text on lit panel",
+   "fg": "#24201b",
+   "bg": "#dfe8ef",
+   "kind": "text"
+  },
+  {
+   "name": "light: chart label on lit panel",
+   "fg": "#605a53",
+   "bg": "#dfe8ef",
+   "kind": "text"
+  },
+  {
+   "name": "light: slate mark on lit panel",
+   "fg": "#3c6481",
+   "bg": "#dfe8ef",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: chart text on lit panel",
+   "fg": "#fcfaf8",
+   "bg": "#2b3239",
+   "kind": "text"
+  },
+  {
+   "name": "dark: chart label on lit panel",
+   "fg": "#aaa39d",
+   "bg": "#2b3239",
+   "kind": "text"
+  },
+  {
+   "name": "dark: witness mark on lit panel",
+   "fg": "#a9c8df",
+   "bg": "#2b3239",
+   "kind": "ui"
+  }
+ ]
+}

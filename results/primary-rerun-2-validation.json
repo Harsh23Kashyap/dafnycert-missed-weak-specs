@@ -1,0 +1,928 @@
+{
+ "validator": "validate/validate_extension.py",
+ "record": "results/extension/primary-rerun-2/extension.json",
+ "inputs": {
+  "results/extension/primary-rerun-2/extension.json": "99cd441704ed0b62332adf01adefdb5543f6c85994d50d22ac49aee6be337995",
+  "PROTOCOL.md": "adf850960cf022d5085cf219e0c43c7fd4d533d1a3a18cce3659c2203b1cf4f0",
+  "results/freeze.json": "37b4de48a95fe0c513d250b67b62d6e1de580f39943bcd8cf8fa187f457dc5d3",
+  "E1 records (706 files, run_options '--confirm-weak --gather-timing-data'), digest of sorted name+sha256": "f817b2811e802eaeff3eba015af376a1a88aa32dd729446649bf64584786d90d",
+  "certificate file names (709 files in 5 folders), digest": "c37d2ffe66dbdc721daa5e6f6c0981997d92e7e99c2e742c4d2af72d23360339"
+ },
+ "passed": true,
+ "n_checks": 126,
+ "n_failed": 0,
+ "checks": [
+  {
+   "name": "seal: every sealed file matches results/freeze.json",
+   "ok": true,
+   "detail": "17 sealed files, mismatched: []"
+  },
+  {
+   "name": "seeds and resamples as registered",
+   "ok": true,
+   "detail": "seeds=[20261209, 20261210, 20261211, 20261212, 20261213] n_boot=2000"
+  },
+  {
+   "name": "split: primary and development cohorts share no method or file",
+   "ok": true,
+   "detail": "491 primary methods, 218 development methods"
+  },
+  {
+   "name": "selection_set: count methods",
+   "ok": true,
+   "detail": "record 491, recomputed 491"
+  },
+  {
+   "name": "selection_set: count files",
+   "ok": true,
+   "detail": "record 298, recomputed 298"
+  },
+  {
+   "name": "selection_set: count e1_records",
+   "ok": true,
+   "detail": "record 489, recomputed 489"
+  },
+  {
+   "name": "selection_set: count methods_without_e1_record",
+   "ok": true,
+   "detail": "record 2, recomputed 2"
+  },
+  {
+   "name": "selection_set: count certified_weak",
+   "ok": true,
+   "detail": "record 431, recomputed 431"
+  },
+  {
+   "name": "selection_set: count detected",
+   "ok": true,
+   "detail": "record 404, recomputed 404"
+  },
+  {
+   "name": "selection_set: count detected_strong",
+   "ok": true,
+   "detail": "record 0, recomputed 0"
+  },
+  {
+   "name": "selection_set: count true_missed",
+   "ok": true,
+   "detail": "record 27, recomputed 27"
+  },
+  {
+   "name": "selection_set: count missed_reachable_class_a",
+   "ok": true,
+   "detail": "record 10, recomputed 10"
+  },
+  {
+   "name": "selection_set: count missed_unreachable_class_b",
+   "ok": true,
+   "detail": "record 17, recomputed 17"
+  },
+  {
+   "name": "selection_set: occasion set",
+   "ok": true,
+   "detail": "34 occasions recomputed"
+  },
+  {
+   "name": "selection_set: missed-method membership",
+   "ok": true,
+   "detail": "record 27, recomputed 27"
+  },
+  {
+   "name": "selection_set: identity methods = weak + strong (strong = methods - weak)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: identity certified_weak = detected - detected_strong + true_missed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: identity class a + class b = true missed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: identity e1_records + without record = methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: identity len(missed_methods) = true missed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: identity T = number of occasions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: identity S_obs = detected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: interval ordered lo <= estimate <= hi",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: certified_weak equals the paper (431)",
+   "ok": true,
+   "detail": "recomputed 431"
+  },
+  {
+   "name": "selection_set: detected equals the paper (404)",
+   "ok": true,
+   "detail": "recomputed 404"
+  },
+  {
+   "name": "selection_set: runner's paper checks true",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: all_operators.T",
+   "ok": true,
+   "detail": "record 34, recomputed 34"
+  },
+  {
+   "name": "selection_set: all_operators.S_obs",
+   "ok": true,
+   "detail": "record 404, recomputed 404"
+  },
+  {
+   "name": "selection_set: all_operators.Q1",
+   "ok": true,
+   "detail": "record 13, recomputed 13"
+  },
+  {
+   "name": "selection_set: all_operators.Q2",
+   "ok": true,
+   "detail": "record 10, recomputed 10"
+  },
+  {
+   "name": "selection_set: all_operators.Q3",
+   "ok": true,
+   "detail": "record 14, recomputed 14"
+  },
+  {
+   "name": "selection_set: all_operators.Q4",
+   "ok": true,
+   "detail": "record 8, recomputed 8"
+  },
+  {
+   "name": "selection_set: all_operators.chao2_unseen",
+   "ok": true,
+   "detail": "record 6.88235294117647, recomputed 6.88235294117647"
+  },
+  {
+   "name": "selection_set: all_operators.chao2_var",
+   "ok": true,
+   "detail": "record 26.61119312819926, recomputed 26.61119312819926"
+  },
+  {
+   "name": "selection_set: all_operators.chao2_lognormal_lo",
+   "ok": true,
+   "detail": "record 1.859409499013992, recomputed 1.8594094990139929"
+  },
+  {
+   "name": "selection_set: all_operators.chao2_lognormal_hi",
+   "ok": true,
+   "detail": "record 25.474099186885987, recomputed 25.474099186885972"
+  },
+  {
+   "name": "selection_set: all_operators.ichao2_unseen",
+   "ok": true,
+   "detail": "record 8.789201760249554, recomputed 8.789201760249554"
+  },
+  {
+   "name": "selection_set: all_operators.jack1_unseen",
+   "ok": true,
+   "detail": "record 12.617647058823529, recomputed 12.617647058823529"
+  },
+  {
+   "name": "selection_set: all_operators.jack2_unseen",
+   "ok": true,
+   "detail": "record 15.726381461675578, recomputed 15.726381461675578"
+  },
+  {
+   "name": "selection_set: abs_error.chao2_unseen",
+   "ok": true,
+   "detail": "record 20.11764705882353, recomputed 20.11764705882353"
+  },
+  {
+   "name": "selection_set: abs_error.ichao2_unseen",
+   "ok": true,
+   "detail": "record 18.210798239750446, recomputed 18.210798239750446"
+  },
+  {
+   "name": "selection_set: abs_error.jack1_unseen",
+   "ok": true,
+   "detail": "record 14.382352941176471, recomputed 14.382352941176471"
+  },
+  {
+   "name": "selection_set: abs_error.jack2_unseen",
+   "ok": true,
+   "detail": "record 11.273618538324422, recomputed 11.273618538324422"
+  },
+  {
+   "name": "selection_set: abs_error.naive_zero",
+   "ok": true,
+   "detail": "record 27, recomputed 27"
+  },
+  {
+   "name": "selection_set: outcome",
+   "ok": true,
+   "detail": "record O2, recomputed O2"
+  },
+  {
+   "name": "selection_set: deployed operators present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: deployed detected and missed",
+   "ok": true,
+   "detail": "recomputed 404 / 27"
+  },
+  {
+   "name": "selection_set: deployed.T",
+   "ok": true,
+   "detail": "record 12, recomputed 12"
+  },
+  {
+   "name": "selection_set: deployed.S_obs",
+   "ok": true,
+   "detail": "record 404, recomputed 404"
+  },
+  {
+   "name": "selection_set: deployed.Q1",
+   "ok": true,
+   "detail": "record 38, recomputed 38"
+  },
+  {
+   "name": "selection_set: deployed.Q2",
+   "ok": true,
+   "detail": "record 23, recomputed 23"
+  },
+  {
+   "name": "selection_set: deployed.Q3",
+   "ok": true,
+   "detail": "record 21, recomputed 21"
+  },
+  {
+   "name": "selection_set: deployed.Q4",
+   "ok": true,
+   "detail": "record 29, recomputed 29"
+  },
+  {
+   "name": "selection_set: deployed.chao2_unseen",
+   "ok": true,
+   "detail": "record 26.850694444444443, recomputed 26.850694444444443"
+  },
+  {
+   "name": "selection_set: deployed.chao2_var",
+   "ok": true,
+   "detail": "record 133.59447737747422, recomputed 133.59447737747422"
+  },
+  {
+   "name": "selection_set: deployed.chao2_lognormal_lo",
+   "ok": true,
+   "detail": "record 11.967394336996795, recomputed 11.967394336996797"
+  },
+  {
+   "name": "selection_set: deployed.chao2_lognormal_hi",
+   "ok": true,
+   "detail": "record 60.24367308764088, recomputed 60.243673087640865"
+  },
+  {
+   "name": "selection_set: deployed.ichao2_unseen",
+   "ok": true,
+   "detail": "record 31.085071133451038, recomputed 31.085071133451038"
+  },
+  {
+   "name": "selection_set: deployed.jack1_unseen",
+   "ok": true,
+   "detail": "record 34.833333333333336, recomputed 34.833333333333336"
+  },
+  {
+   "name": "selection_set: deployed.jack2_unseen",
+   "ok": true,
+   "detail": "record 49.07575757575758, recomputed 49.07575757575758"
+  },
+  {
+   "name": "selection_set: bootstrap chao2 pooled percentiles within 1.5",
+   "ok": true,
+   "detail": "record 1.2738970588235294 to 23.710084033613445, recomputed 1.324 to 23.710"
+  },
+  {
+   "name": "selection_set: bootstrap chao2 ordered and nonnegative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selection_set: bootstrap jack1 pooled percentiles within 1.5",
+   "ok": true,
+   "detail": "record 5.823529411764706 to 20.38235294117647, recomputed 5.824 to 20.382"
+  },
+  {
+   "name": "selection_set: bootstrap jack1 ordered and nonnegative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: count methods",
+   "ok": true,
+   "detail": "record 218, recomputed 218"
+  },
+  {
+   "name": "dafny_synthesis: count files",
+   "ok": true,
+   "detail": "record 218, recomputed 218"
+  },
+  {
+   "name": "dafny_synthesis: count e1_records",
+   "ok": true,
+   "detail": "record 217, recomputed 217"
+  },
+  {
+   "name": "dafny_synthesis: count methods_without_e1_record",
+   "ok": true,
+   "detail": "record 1, recomputed 1"
+  },
+  {
+   "name": "dafny_synthesis: count certified_weak",
+   "ok": true,
+   "detail": "record 51, recomputed 51"
+  },
+  {
+   "name": "dafny_synthesis: count detected",
+   "ok": true,
+   "detail": "record 50, recomputed 50"
+  },
+  {
+   "name": "dafny_synthesis: count detected_strong",
+   "ok": true,
+   "detail": "record 0, recomputed 0"
+  },
+  {
+   "name": "dafny_synthesis: count true_missed",
+   "ok": true,
+   "detail": "record 1, recomputed 1"
+  },
+  {
+   "name": "dafny_synthesis: count missed_reachable_class_a",
+   "ok": true,
+   "detail": "record 1, recomputed 1"
+  },
+  {
+   "name": "dafny_synthesis: count missed_unreachable_class_b",
+   "ok": true,
+   "detail": "record 0, recomputed 0"
+  },
+  {
+   "name": "dafny_synthesis: occasion set",
+   "ok": true,
+   "detail": "34 occasions recomputed"
+  },
+  {
+   "name": "dafny_synthesis: missed-method membership",
+   "ok": true,
+   "detail": "record 1, recomputed 1"
+  },
+  {
+   "name": "dafny_synthesis: identity methods = weak + strong (strong = methods - weak)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: identity certified_weak = detected - detected_strong + true_missed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: identity class a + class b = true missed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: identity e1_records + without record = methods",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: identity len(missed_methods) = true missed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: identity T = number of occasions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: identity S_obs = detected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: interval ordered lo <= estimate <= hi",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: certified_weak equals the paper (51)",
+   "ok": true,
+   "detail": "recomputed 51"
+  },
+  {
+   "name": "dafny_synthesis: detected equals the paper (50)",
+   "ok": true,
+   "detail": "recomputed 50"
+  },
+  {
+   "name": "dafny_synthesis: runner's paper checks true",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: all_operators.T",
+   "ok": true,
+   "detail": "record 34, recomputed 34"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.S_obs",
+   "ok": true,
+   "detail": "record 50, recomputed 50"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.Q1",
+   "ok": true,
+   "detail": "record 1, recomputed 1"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.Q2",
+   "ok": true,
+   "detail": "record 6, recomputed 6"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.Q3",
+   "ok": true,
+   "detail": "record 6, recomputed 6"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.Q4",
+   "ok": true,
+   "detail": "record 1, recomputed 1"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.chao2_unseen",
+   "ok": true,
+   "detail": "record 0.0, recomputed 0.0"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.chao2_var",
+   "ok": true,
+   "detail": "record 0.004806334298425252, recomputed 0.004806334298425252"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.chao2_lognormal_lo",
+   "ok": true,
+   "detail": "record 0.0, recomputed 0.0"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.chao2_lognormal_hi",
+   "ok": true,
+   "detail": "record 0.0, recomputed 0.0"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.ichao2_unseen",
+   "ok": true,
+   "detail": "record 0.0, recomputed 0.0"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.jack1_unseen",
+   "ok": true,
+   "detail": "record 0.9705882352941176, recomputed 0.9705882352941176"
+  },
+  {
+   "name": "dafny_synthesis: all_operators.jack2_unseen",
+   "ok": true,
+   "detail": "record 0.0, recomputed 0.0"
+  },
+  {
+   "name": "dafny_synthesis: abs_error.chao2_unseen",
+   "ok": true,
+   "detail": "record 1.0, recomputed 1.0"
+  },
+  {
+   "name": "dafny_synthesis: abs_error.ichao2_unseen",
+   "ok": true,
+   "detail": "record 1.0, recomputed 1.0"
+  },
+  {
+   "name": "dafny_synthesis: abs_error.jack1_unseen",
+   "ok": true,
+   "detail": "record 0.02941176470588236, recomputed 0.02941176470588236"
+  },
+  {
+   "name": "dafny_synthesis: abs_error.jack2_unseen",
+   "ok": true,
+   "detail": "record 1.0, recomputed 1.0"
+  },
+  {
+   "name": "dafny_synthesis: abs_error.naive_zero",
+   "ok": true,
+   "detail": "record 1, recomputed 1"
+  },
+  {
+   "name": "dafny_synthesis: outcome",
+   "ok": true,
+   "detail": "record O3, recomputed O3"
+  },
+  {
+   "name": "dafny_synthesis: deployed operators present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: deployed detected and missed",
+   "ok": true,
+   "detail": "recomputed 50 / 1"
+  },
+  {
+   "name": "dafny_synthesis: deployed.T",
+   "ok": true,
+   "detail": "record 11, recomputed 11"
+  },
+  {
+   "name": "dafny_synthesis: deployed.S_obs",
+   "ok": true,
+   "detail": "record 50, recomputed 50"
+  },
+  {
+   "name": "dafny_synthesis: deployed.Q1",
+   "ok": true,
+   "detail": "record 8, recomputed 8"
+  },
+  {
+   "name": "dafny_synthesis: deployed.Q2",
+   "ok": true,
+   "detail": "record 7, recomputed 7"
+  },
+  {
+   "name": "dafny_synthesis: deployed.Q3",
+   "ok": true,
+   "detail": "record 5, recomputed 5"
+  },
+  {
+   "name": "dafny_synthesis: deployed.Q4",
+   "ok": true,
+   "detail": "record 11, recomputed 11"
+  },
+  {
+   "name": "dafny_synthesis: deployed.chao2_unseen",
+   "ok": true,
+   "detail": "record 3.1818181818181817, recomputed 3.1818181818181817"
+  },
+  {
+   "name": "dafny_synthesis: deployed.chao2_var",
+   "ok": true,
+   "detail": "record 10.100077479338843, recomputed 10.100077479338843"
+  },
+  {
+   "name": "dafny_synthesis: deployed.chao2_lognormal_lo",
+   "ok": true,
+   "detail": "record 0.623171149278049, recomputed 0.6231711492780493"
+  },
+  {
+   "name": "dafny_synthesis: deployed.chao2_lognormal_hi",
+   "ok": true,
+   "detail": "record 16.24588518559868, recomputed 16.245885185598674"
+  },
+  {
+   "name": "dafny_synthesis: deployed.ichao2_unseen",
+   "ok": true,
+   "detail": "record 3.737791134485349, recomputed 3.737791134485349"
+  },
+  {
+   "name": "dafny_synthesis: deployed.jack1_unseen",
+   "ok": true,
+   "detail": "record 7.2727272727272725, recomputed 7.2727272727272725"
+  },
+  {
+   "name": "dafny_synthesis: deployed.jack2_unseen",
+   "ok": true,
+   "detail": "record 8.663636363636364, recomputed 8.663636363636364"
+  },
+  {
+   "name": "dafny_synthesis: bootstrap chao2 pooled percentiles within 1.5",
+   "ok": true,
+   "detail": "record 0.0 to 0.5823529411764705, recomputed 0.000 to 0.582"
+  },
+  {
+   "name": "dafny_synthesis: bootstrap chao2 ordered and nonnegative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dafny_synthesis: bootstrap jack1 pooled percentiles within 1.5",
+   "ok": true,
+   "detail": "record 0.0 to 2.911764705882353, recomputed 0.000 to 2.912"
+  },
+  {
+   "name": "dafny_synthesis: bootstrap jack1 ordered and nonnegative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt: exit 0 and outcomes match the record",
+   "ok": true,
+   "detail": "results/extension/receipts/primary-rerun-2.json.gz"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the Q1 and Q2 frequency counts",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: all_operators.Q1",
+    "selection_set: all_operators.Q2"
+   ]
+  },
+  {
+   "name": "reorder: swap the two ends of the Chao2 interval",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: interval ordered lo <= estimate <= hi",
+    "selection_set: all_operators.chao2_lognormal_lo",
+    "selection_set: all_operators.chao2_lognormal_hi"
+   ]
+  },
+  {
+   "name": "reorder: swap the class (a) and class (b) counts",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: count missed_reachable_class_a",
+    "selection_set: count missed_unreachable_class_b"
+   ]
+  },
+  {
+   "name": "score change: Chao2 point estimate +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: all_operators.chao2_unseen"
+   ]
+  },
+  {
+   "name": "score change: Chao2 upper bound +2 (interval would then reach 27 only with +1.6)",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: all_operators.chao2_lognormal_hi"
+   ]
+  },
+  {
+   "name": "score change: jackknife-1 absolute error set to 3",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: abs_error.jack1_unseen"
+   ]
+  },
+  {
+   "name": "score change: deployed Chao2 set to the true 27",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: deployed.chao2_unseen"
+   ]
+  },
+  {
+   "name": "membership change: one missed method removed from the list",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: missed-method membership",
+    "selection_set: identity len(missed_methods) = true missed"
+   ]
+  },
+  {
+   "name": "membership change: a missed method replaced by a detected one",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: missed-method membership"
+   ]
+  },
+  {
+   "name": "membership change: one occasion dropped from the operator list",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: occasion set",
+    "selection_set: identity T = number of occasions"
+   ]
+  },
+  {
+   "name": "label flip: outcome O2 relabelled O1",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: outcome"
+   ]
+  },
+  {
+   "name": "count change: detected 404 to 405",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: count detected",
+    "selection_set: identity certified_weak = detected - detected_strong + true_missed",
+    "selection_set: identity S_obs = detected"
+   ]
+  },
+  {
+   "name": "label flip (raw): one detected certified-weak method relabelled strong",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: count certified_weak",
+    "selection_set: count detected_strong",
+    "selection_set: certified_weak equals the paper (431)"
+   ]
+  },
+  {
+   "name": "label flip (raw): one certified-strong method relabelled weak",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: count certified_weak",
+    "selection_set: count true_missed",
+    "selection_set: count missed_unreachable_class_b",
+    "selection_set: missed-method membership",
+    "selection_set: certified_weak equals the paper (431)",
+    "selection_set: abs_error.chao2_unseen"
+   ]
+  },
+  {
+   "name": "membership change (raw): one E1 record dropped",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: count e1_records",
+    "selection_set: count methods_without_e1_record",
+    "selection_set: count detected",
+    "selection_set: count true_missed",
+    "selection_set: count missed_unreachable_class_b",
+    "selection_set: missed-method membership"
+   ]
+  },
+  {
+   "name": "split change (raw): one primary method moved to the development cohort",
+   "rejected": true,
+   "failed_checks": [
+    "split: primary and development cohorts share no method or file",
+    "selection_set: count methods",
+    "selection_set: count e1_records",
+    "selection_set: count certified_weak",
+    "selection_set: count detected",
+    "selection_set: identity methods = weak + strong (strong = methods - weak)"
+   ]
+  },
+  {
+   "name": "score change (raw): witness_found cleared on a singly detected method",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: count detected",
+    "selection_set: count true_missed",
+    "selection_set: count missed_reachable_class_a",
+    "selection_set: missed-method membership",
+    "selection_set: detected equals the paper (404)",
+    "selection_set: all_operators.S_obs"
+   ]
+  },
+  {
+   "name": "reorder (raw): E1 records of a detected and a missed method swapped",
+   "rejected": true,
+   "failed_checks": [
+    "selection_set: missed-method membership"
+   ]
+  },
+  {
+   "name": "hash: one sealed file altered (PROTOCOL.md digest changed)",
+   "rejected": true,
+   "failed_checks": [
+    "seal: every sealed file matches results/freeze.json"
+   ]
+  }
+ ],
+ "benign_controls": [
+  {
+   "name": "benign: missed-method list and operator list shuffled",
+   "failed_checks": [],
+   "accepted": true
+  },
+  {
+   "name": "benign: timestamp changed",
+   "failed_checks": [],
+   "accepted": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "chao2_unseen": 6.88235294117647,
+   "chao2_lognormal_95": [
+    1.8594094990139929,
+    25.474099186885972
+   ],
+   "true_missed": 27,
+   "class_a": 10,
+   "outcome": "O2"
+  },
+  "selection_set_bootstrap": {
+   "resamples": 10000,
+   "chao2": [
+    1.3235294117647058,
+    23.710084033613445
+   ],
+   "jack1": [
+    5.823529411764706,
+    20.38235294117647
+   ],
+   "chao2_per_seed": [
+    [
+     1.3235294117647058,
+     23.710084033613445
+    ],
+    [
+     1.3588235294117648,
+     24.555882352941175
+    ],
+    [
+     1.3235294117647058,
+     24.362867647058767
+    ],
+    [
+     1.3235294117647058,
+     23.30451680672263
+    ],
+    [
+     1.2128784602076124,
+     23.710084033613445
+    ]
+   ]
+  },
+  "dafny_synthesis_bootstrap": {
+   "resamples": 10000,
+   "chao2": [
+    0.0,
+    0.5823529411764705
+   ],
+   "jack1": [
+    0.0,
+    2.911764705882353
+   ],
+   "chao2_per_seed": [
+    [
+     0.0,
+     0.5823529411764705
+    ],
+    [
+     0.0,
+     0.5823529411764705
+    ],
+    [
+     -0.0,
+     0.6076286764705827
+    ],
+    [
+     0.0,
+     0.5823529411764705
+    ],
+    [
+     0.0,
+     0.5823529411764705
+    ]
+   ]
+  },
+  "dafny_synthesis_outcome": "O3"
+ },
+ "conventions_found": {
+  "lognormal_quantile": {
+   "finding": "The record's Chao2 bounds use the exact 0.975 normal quantile, not Chao's rounded 1.96. A first validator dry run (scratch file, not a record) used 1.96 and differed in the 5th significant digit.",
+   "selection_set_bounds_with_1.96": [
+    1.8593647842091032,
+    25.474711798991223
+   ],
+   "outcome_with_1.96": "O2"
+  },
+  "jackknife2_truncation": {
+   "finding": "The record truncates a negative second-order jackknife at 0; PROTOCOL.md does not state this. It matters only on the development-exposed Dafny-Synthesis cohort.",
+   "dafny_synthesis_jack2_raw": -3.5641711229946518,
+   "dafny_synthesis_abs_error_raw": 4.564171122994652,
+   "selection_set_jack2_raw": 15.726381461675578
+  }
+ },
+ "tolerances": {
+  "deterministic fields": 1e-09,
+  "bootstrap pooled percentiles (methods)": 1.5
+ },
+ "notes": [
+  "Bootstrap uses its own random stream (seed + 7919) and keeps T fixed at the cohort's occasion count; it is compared within the tolerance fixed above, not exactly.",
+  "When the Chao2 point estimate is 0 the record reports the interval as 0 to 0; the validator applies the same convention.",
+  "Class (a) is recomputed as: E1 record present, status success, witness_baseline_size > 0, witness_baseline_empty false, num_alive > 0."
+ ],
+ "seconds": 2.6
+}

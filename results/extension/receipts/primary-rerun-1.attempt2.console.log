@@ -1,0 +1,2 @@
+{"started": "2026-12-09T08:32:55+0530", "seeds": [20261209, 20261210, 20261211, 20261212, 20261213], "n_boot_per_seed": 2000, "selection_set": "O2", "dafny_synthesis": "O3", "finished": "2026-12-09T08:34:28+0530"}
+exit 0

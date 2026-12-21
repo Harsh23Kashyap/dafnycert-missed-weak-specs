@@ -1,0 +1,451 @@
+{
+ "started": "2026-12-09T07:58:50+0530",
+ "seeds": [
+  20261209,
+  20261210,
+  20261211,
+  20261212,
+  20261213
+ ],
+ "n_boot_per_seed": 2000,
+ "selection_set": {
+  "cohort": "selection_set",
+  "role": "primary",
+  "methods": 491,
+  "files": 298,
+  "e1_records": 489,
+  "methods_without_e1_record": 2,
+  "certified_weak": 431,
+  "detected": 404,
+  "detected_strong": 0,
+  "true_missed": 27,
+  "missed_reachable_class_a": 10,
+  "missed_unreachable_class_b": 17,
+  "operators": [
+   "AOD",
+   "AOI",
+   "AOR",
+   "BBR",
+   "CAS",
+   "CBE",
+   "CCC",
+   "CCU",
+   "CES",
+   "CEU",
+   "CIR",
+   "COD",
+   "COI",
+   "COR",
+   "DEC",
+   "ELR",
+   "EVR",
+   "INC",
+   "LBI",
+   "LSR",
+   "LVR",
+   "MAP",
+   "MRR",
+   "MVR",
+   "ROR",
+   "SAR",
+   "SDL",
+   "SLD",
+   "SWS",
+   "SWV",
+   "TAR",
+   "VDL",
+   "VER",
+   "VSR"
+  ],
+  "missed_methods": [
+   [
+    "Sample/task_id_1046_weak.dfy",
+    "SortArray"
+   ],
+   [
+    "Sample/task_id_1065_weak.dfy",
+    "IndexPairs"
+   ],
+   [
+    "Sample/task_id_1203_strong.dfy",
+    "SortItemsByGroupsRespectingDependencies"
+   ],
+   [
+    "Sample/task_id_1444_weak.dfy",
+    "DFS"
+   ],
+   [
+    "Sample/task_id_17_weak.dfy",
+    "LetterCombinations"
+   ],
+   [
+    "Sample/task_id_1878_weak.dfy",
+    "CalculateRhombusSum"
+   ],
+   [
+    "Sample/task_id_1916_weak.dfy",
+    "WaysToBuildRooms"
+   ],
+   [
+    "Sample/task_id_1961_weak.dfy",
+    "IsPrefixString"
+   ],
+   [
+    "Sample/task_id_1_strong.dfy",
+    "TwoSum"
+   ],
+   [
+    "Sample/task_id_2402_weak.dfy",
+    "SortMeetings"
+   ],
+   [
+    "Sample/task_id_2661_weak.dfy",
+    "FirstCompleteIndex"
+   ],
+   [
+    "Sample/task_id_269_weak.dfy",
+    "AlienOrder"
+   ],
+   [
+    "Sample/task_id_3088_weak.dfy",
+    "SortSequence"
+   ],
+   [
+    "Sample/task_id_3130_weak.dfy",
+    "DFS"
+   ],
+   [
+    "Sample/task_id_3161_strong.dfy",
+    "ProcessQueries"
+   ],
+   [
+    "Sample/task_id_3276_weak.dfy",
+    "MaxScore"
+   ],
+   [
+    "Sample/task_id_3280_strong.dfy",
+    "ConvertDateToBinary"
+   ],
+   [
+    "Sample/task_id_3332_weak.dfy",
+    "MaxScore"
+   ],
+   [
+    "Sample/task_id_3377_weak.dfy",
+    "push"
+   ],
+   [
+    "Sample/task_id_3394_strong.dfy",
+    "CanCutGrid"
+   ],
+   [
+    "Sample/task_id_37_weak.dfy",
+    "SolveRecursive"
+   ],
+   [
+    "Sample/task_id_778_weak.dfy",
+    "SwimInWater"
+   ],
+   [
+    "Sample/task_id_782_weak.dfy",
+    "MinColSwaps"
+   ],
+   [
+    "Sample/task_id_782_weak.dfy",
+    "MinRowSwaps"
+   ],
+   [
+    "Sample/task_id_846_weak.dfy",
+    "FindValue"
+   ],
+   [
+    "Sample/task_id_980_weak.dfy",
+    "DFS"
+   ],
+   [
+    "Sample/task_id_999_strong.dfy",
+    "FindRook"
+   ]
+  ],
+  "check_detected_weak_matches_paper": true,
+  "check_weak_matches_paper": true,
+  "all_operators": {
+   "T": 34,
+   "S_obs": 404,
+   "Q1": 13,
+   "Q2": 10,
+   "Q3": 14,
+   "Q4": 8,
+   "chao2_unseen": 6.88235294117647,
+   "chao2_var": 26.61119312819926,
+   "chao2_lognormal_lo": 1.859409499013992,
+   "chao2_lognormal_hi": 25.474099186885987,
+   "ichao2_unseen": 8.789201760249554,
+   "jack1_unseen": 12.617647058823529,
+   "jack2_unseen": 15.726381461675578
+  },
+  "outcome": "O2",
+  "abs_error": {
+   "chao2_unseen": 20.11764705882353,
+   "ichao2_unseen": 18.210798239750446,
+   "jack1_unseen": 14.382352941176471,
+   "jack2_unseen": 11.273618538324422,
+   "naive_zero": 27
+  },
+  "bootstrap_chao2": {
+   "pooled_2.5": 1.2738970588235294,
+   "pooled_97.5": 23.710084033613445,
+   "per_seed": [
+    [
+     1.3579411764705884,
+     24.358014705882326
+    ],
+    [
+     1.213235294117647,
+     24.358014705882326
+    ],
+    [
+     1.213235294117647,
+     23.051470588235293
+    ],
+    [
+     1.3588235294117648,
+     23.710084033613445
+    ],
+    [
+     1.213235294117647,
+     23.051470588235293
+    ]
+   ],
+   "resamples": 10000
+  },
+  "bootstrap_jack1": {
+   "pooled_2.5": 5.823529411764706,
+   "pooled_97.5": 20.38235294117647,
+   "per_seed": [
+    [
+     5.823529411764706,
+     20.38235294117647
+    ],
+    [
+     5.823529411764706,
+     20.38235294117647
+    ],
+    [
+     5.823529411764706,
+     20.38235294117647
+    ],
+    [
+     5.823529411764706,
+     20.38235294117647
+    ],
+    [
+     5.823529411764706,
+     20.38235294117647
+    ]
+   ],
+   "resamples": 10000
+  },
+  "deployed_12_operators": {
+   "operators_present": [
+    "AOD",
+    "CAS",
+    "CBE",
+    "CES",
+    "CIR",
+    "COI",
+    "INC",
+    "LVR",
+    "SAR",
+    "VDL",
+    "VER",
+    "VSR"
+   ],
+   "detected": 404,
+   "true_missed": 27,
+   "estimates": {
+    "T": 12,
+    "S_obs": 404,
+    "Q1": 38,
+    "Q2": 23,
+    "Q3": 21,
+    "Q4": 29,
+    "chao2_unseen": 26.850694444444443,
+    "chao2_var": 133.59447737747422,
+    "chao2_lognormal_lo": 11.967394336996795,
+    "chao2_lognormal_hi": 60.24367308764088,
+    "ichao2_unseen": 31.085071133451038,
+    "jack1_unseen": 34.833333333333336,
+    "jack2_unseen": 49.07575757575758
+   }
+  }
+ },
+ "dafny_synthesis": {
+  "cohort": "dafny_synthesis",
+  "role": "secondary, development-exposed",
+  "methods": 218,
+  "files": 218,
+  "e1_records": 217,
+  "methods_without_e1_record": 1,
+  "certified_weak": 51,
+  "detected": 50,
+  "detected_strong": 0,
+  "true_missed": 1,
+  "missed_reachable_class_a": 1,
+  "missed_unreachable_class_b": 0,
+  "operators": [
+   "AOI",
+   "AOR",
+   "BBR",
+   "CAS",
+   "CBE",
+   "CCC",
+   "CCU",
+   "CES",
+   "CEU",
+   "CIR",
+   "COD",
+   "COI",
+   "COR",
+   "DEC",
+   "ELR",
+   "EVR",
+   "INC",
+   "LBI",
+   "LOI",
+   "LOR",
+   "LSR",
+   "LVR",
+   "MAP",
+   "MRR",
+   "MVR",
+   "ROR",
+   "SAR",
+   "SDL",
+   "SLD",
+   "SOR",
+   "SWS",
+   "VDL",
+   "VER",
+   "VSR"
+  ],
+  "missed_methods": [
+   [
+    "dafny_synthesis__RQ1-GPT4/task_id_436.dfy",
+    "NegativeNumbers"
+   ]
+  ],
+  "check_detected_weak_matches_paper": true,
+  "check_weak_matches_paper": true,
+  "all_operators": {
+   "T": 34,
+   "S_obs": 50,
+   "Q1": 1,
+   "Q2": 6,
+   "Q3": 6,
+   "Q4": 1,
+   "chao2_unseen": 0.0,
+   "chao2_var": 0.004806334298425252,
+   "chao2_lognormal_lo": 0.0,
+   "chao2_lognormal_hi": 0.0,
+   "ichao2_unseen": 0.0,
+   "jack1_unseen": 0.9705882352941176,
+   "jack2_unseen": 0.0
+  },
+  "outcome": "O3",
+  "abs_error": {
+   "chao2_unseen": 1.0,
+   "ichao2_unseen": 1.0,
+   "jack1_unseen": 0.02941176470588236,
+   "jack2_unseen": 1.0,
+   "naive_zero": 1
+  },
+  "bootstrap_chao2": {
+   "pooled_2.5": 0.0,
+   "pooled_97.5": 0.5823529411764705,
+   "per_seed": [
+    [
+     0.0,
+     0.6482142857142793
+    ],
+    [
+     0.0,
+     0.5823529411764705
+    ],
+    [
+     0.0,
+     0.5823529411764705
+    ],
+    [
+     0.0,
+     0.7279411764705882
+    ],
+    [
+     -0.0,
+     0.7279411764705882
+    ]
+   ],
+   "resamples": 10000
+  },
+  "bootstrap_jack1": {
+   "pooled_2.5": 0.0,
+   "pooled_97.5": 2.911764705882353,
+   "per_seed": [
+    [
+     0.0,
+     2.911764705882353
+    ],
+    [
+     0.0,
+     2.911764705882353
+    ],
+    [
+     0.0,
+     2.911764705882353
+    ],
+    [
+     0.0,
+     2.911764705882353
+    ],
+    [
+     0.0,
+     2.911764705882353
+    ]
+   ],
+   "resamples": 10000
+  },
+  "deployed_12_operators": {
+   "operators_present": [
+    "CAS",
+    "CBE",
+    "CES",
+    "CIR",
+    "COI",
+    "INC",
+    "LVR",
+    "SAR",
+    "VDL",
+    "VER",
+    "VSR"
+   ],
+   "detected": 50,
+   "true_missed": 1,
+   "estimates": {
+    "T": 11,
+    "S_obs": 50,
+    "Q1": 8,
+    "Q2": 7,
+    "Q3": 5,
+    "Q4": 11,
+    "chao2_unseen": 3.1818181818181817,
+    "chao2_var": 10.100077479338843,
+    "chao2_lognormal_lo": 0.623171149278049,
+    "chao2_lognormal_hi": 16.24588518559868,
+    "ichao2_unseen": 3.737791134485349,
+    "jack1_unseen": 7.2727272727272725,
+    "jack2_unseen": 8.663636363636364
+   }
+  }
+ },
+ "finished": "2026-12-09T07:59:04+0530"
+}

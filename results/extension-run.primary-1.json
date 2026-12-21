@@ -1,0 +1,35 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/with_receipt.py ./results/extension/receipts/primary-1.json.gz 3600 -- ./environment/.venv/bin/python ./scripts/run_extension.py primary-1",
+ "started": "2026-12-09T07:58:50+0530",
+ "finished": "2026-12-09T07:59:04+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/primary-1/extension.json",
+  "results/extension/primary-1/progress.jsonl",
+  "results/extension/receipts/primary-1.json.gz"
+ ],
+ "receipts": 1,
+ "attempts": [
+  {
+   "queued": "2026-12-09T02:12:22+0530",
+   "log": "results/extension/receipts/primary-1.console.log",
+   "result": "never started: still waiting on the heavy lock at the 9 Dec stop; empty log, no run directory"
+  },
+  {
+   "queued": "2026-12-09T07:20:51+0530",
+   "log": "results/extension/receipts/primary-1.attempt2.console.log",
+   "result": "never started: waited on swap over 3 GB, then the waiting prt heavy process received SIGTERM from outside this stage (exit 143 at 07:58:32); no run directory"
+  },
+  {
+   "queued": "2026-12-09T07:58:50+0530",
+   "log": "results/extension/receipts/primary-1.attempt3.console.log",
+   "result": "ran, exit 0, 13.7 s"
+  }
+ ],
+ "primary_outcome": {
+  "selection_set": "O2",
+  "dafny_synthesis_development_exposed": "O3"
+ },
+ "amendment": "AMENDMENT-1.md"
+}

@@ -1,0 +1,95 @@
+{
+ "paper": {
+  "title": "DafnyCert: Certifying Specification Strength in Dafny",
+  "version": "arXiv 2611.15548v1",
+  "url": "https://arxiv.org/abs/2611.15548v1",
+  "pdf_sha256": "b22cac7a4fa1e90210b9eb361c5e7536ea89c24312be3908b0960008b23d9077"
+ },
+ "pages_total": 25,
+ "pages_read": 25,
+ "read_method": "LaTeX source read in full (main.tex 1,045 lines, numbers.tex 481 lines, tables/ 6 files, figures/ 2 TikZ files); all 25 rendered PDF pages viewed as images, including the 4 reference pages",
+ "figures_total": 3,
+ "figures_inspected": [
+  "Fig. 1 pipeline (page 3, image and TikZ source)",
+  "Listing 1 proved_strong certificate (page 4)",
+  "Listing 2 witness_weak certificate (page 4)",
+  "Fig. 2 experiments E1 to E10 (page 13, image and TikZ source)",
+  "Fig. 3 mutation score as fallback classifier (page 16, figures/score_threshold.pdf rendered at 200 dpi)",
+  "Tables 1 to 7 (pages 9, 11, 13, 14, 18, 21)"
+ ],
+ "code": {
+  "repo": "Zenodo 10.5281/zenodo.23326759 (429.zip, Docker image dafnycert-artifact.tar.gz); no public VCS repository found",
+  "commit": "none (Zenodo record published 2026-10-12; image sha256 bf091e67997a2e01b4d4f905a2f2c3d80a0b55af41aea960510f4ac5d349ab7b)",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "scripts/validate_spec_certificate.py",
+    "lines": "1-100 (docstring, imports) and every line calling dafny (grep), of 650",
+    "stage": "4-8"
+   },
+   {
+    "path": "src/dafny_ast_client.py",
+    "lines": "lines calling dotnet and the DLL path",
+    "stage": "4-8"
+   },
+   {
+    "path": "tools/dafny_ast_info/dafny_ast_info.csproj",
+    "lines": "all",
+    "stage": "4-8"
+   },
+   {
+    "path": ".cache/dafnycert_weak/*.json",
+    "lines": "record schema: payload keys, mutants[], witness_candidate_checks[]",
+    "stage": "4-8"
+   },
+   {
+    "path": "results/dafnycert_20261004T081803/dafnycert_20261004T081803.json",
+    "lines": "schema of results[] entries",
+    "stage": "4-8"
+   }
+  ]
+ },
+ "artifact_docs_read": [
+  {
+   "path": "README.md (Zenodo, reviewer guide)",
+   "lines": 469
+  },
+  {
+   "path": "429/expected_output/tables.txt",
+   "lines": 99
+  },
+  {
+   "path": "429/expected_output/step2_comparison.md",
+   "lines": 24
+  },
+  {
+   "path": "429/supplementary_material/README.md",
+   "lines": 27
+  }
+ ],
+ "excluded": [
+  {
+   "path": "paper_replication/tables.py, number.py, run_all.py, rq1_matrix.py; src/modes/dafnycert_weak.py; src/strategy_runner.py",
+   "reason": "unrun in stages 4 to 8 (time box): the image is now unpacked at cache/datasets/zenodo-23326759-dafnycert/image/rootfs/workspace; read them before interpreting any discrepancy in the full re-score"
+  },
+  {
+   "path": "429/supplementary_material/supplementary.pdf (68 pages)",
+   "reason": "supplementary material, not the paper; structure surveyed only. Read the parts the extension needs."
+  },
+  {
+   "path": "external/ (unmodified VeriEquivBench, ProofPulse, MutDafny fork)",
+   "reason": "baseline tools; their shipped verdicts are re-scored, the tools are not rerun"
+  },
+  {
+   "path": "agent transcripts under dataset/agent_runs/",
+   "reason": "E6 paid agent run is not repeated; its certificates are rechecked instead"
+  }
+ ],
+ "open_questions": [
+  "Artifact README Section 4.2 says 254 weak and 72 strong scored methods and MCC 0.098 at the deployed threshold; the paper and Figure 3 say 252 weak and 0.0968. Which does figures.py print?",
+  "Do the E1 records (results/dafnycert_weak_20260924T003435 and .cache/dafnycert_weak/) keep, per method and per operator, whether a verified divergent mutant was found? The capture-recapture extension needs this.",
+  "The image uses Dafny 4.11.1, which is not a stable release. Do its managed DLLs run on an arm64 .NET 8 runtime with Z3 4.12.1 arm64, or must the recheck use Dafny 4.11.0 and record verdict flips?",
+  "How much of the 4,401-certificate recheck depends on the MutDafny fork rather than stock Dafny (weak certificates contain only the mutant body, so stock Dafny should suffice)?",
+  "The 27 Selection Set weak specifications without an E1 witness: how many are in Table 7's residue categories, and are any found later by the deployed run (E3 found 402 witnesses with the reduced set under a smaller budget, versus 404 in E1)?"
+ ]
+}

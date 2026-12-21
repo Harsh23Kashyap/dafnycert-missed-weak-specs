@@ -1,0 +1,18 @@
+[project]
+name = "dafnycert-validator-a1"
+version = "0.1.0"
+description = "Python side of the artifact's certificate validator, pinned to the artifact's requirements-dev.txt (AMENDMENT-1)"
+requires-python = "==3.12.*"
+dependencies = [
+    "pytest==9.1.1",
+    "hypothesis==6.167.1",
+    "tqdm==4.70.0",
+    "psutil==7.2.2",
+    "PyYAML==6.0.3",
+    "matplotlib==3.11.1",
+    "numpy==2.5.2",
+    "pulp==3.3.2",
+]
+
+[tool.uv]
+package = false

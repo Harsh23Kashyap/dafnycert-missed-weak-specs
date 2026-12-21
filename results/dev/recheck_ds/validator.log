@@ -1,0 +1,31 @@
+  218/218 checked (12 workers)                              
+Traceback (most recent call last):
+  File "../../cache/datasets/zenodo-23326759-dafnycert/image/rootfs/workspace/scripts/validate_spec_certificate.py", line 650, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "../../cache/datasets/zenodo-23326759-dafnycert/image/rootfs/workspace/scripts/validate_spec_certificate.py", line 606, in main
+    all_fails = [f.result() for f in futures]
+                 ^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "../../cache/datasets/zenodo-23326759-dafnycert/image/rootfs/workspace/scripts/validate_spec_certificate.py", line 388, in validate
+    return _validate(cert_path, source_override, structure_only)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "../../cache/datasets/zenodo-23326759-dafnycert/image/rootfs/workspace/scripts/validate_spec_certificate.py", line 489, in _validate
+    for bad in lib.from_mode_errors(text, kind, REPO_ROOT):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "../../cache/datasets/zenodo-23326759-dafnycert/image/rootfs/workspace/src/spec_cert_lib.py", line 323, in from_mode_errors
+    allowed = valid_from_modes(repo_root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "../../cache/datasets/zenodo-23326759-dafnycert/image/rootfs/workspace/src/spec_cert_lib.py", line 276, in valid_from_modes
+    from src.strategy_runner import SUPPORTED_MODES
+  File "../../cache/datasets/zenodo-23326759-dafnycert/image/rootfs/workspace/src/strategy_runner.py", line 15, in <module>
+    import psutil
+ModuleNotFoundError: No module named 'psutil'
+exit=1
