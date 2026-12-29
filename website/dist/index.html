@@ -12,8 +12,10 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="DafnyCert study: estimating missed weak specifications">
   <meta property="og:description" content="Table 5 replayed from the released runs, and a capture-recapture estimate of the weak specifications the mutation search misses.">
-  <meta property="og:image" content="share.png">
+  <meta property="og:image" content="https://harsh-specification-checks.dhruv249983.chatgpt.site/share.png">
+  <meta property="og:url" content="https://harsh-specification-checks.dhruv249983.chatgpt.site/">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://harsh-specification-checks.dhruv249983.chatgpt.site/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/epilogue-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -85,8 +87,8 @@
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-6">
-          <h1 id="hero-h">DafnyCert reproduction study: what it misses</h1>
-          <p class="t-lead hero__lead">We replayed the paper's released runs and matched its Table 5, then tested whether the mutation search's own records can estimate how many weak specifications it misses.</p>
+          <h1 id="hero-h">How many weak specifications does DafnyCert miss?</h1>
+          <p class="t-lead hero__lead">We matched Table 5 using the released runs, then tested whether the search records can estimate how many weak specifications went undetected.</p>
           <p class="hero__finding">On the <span data-claim="C1">491</span>-method Selection Set the search finds a witness for <span data-claim="C1">404</span> of <span data-claim="C1">431</span> weak methods and misses <span data-claim="C1">27</span>. From those same detections, Chao2 estimates <span data-claim="C3">6.9</span> unseen with all <span data-claim="C3">34</span> operators and <span data-claim="C8">26.9</span> with the <span data-claim="C8">12</span> the tool deploys.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="#bench">Try the estimator<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -189,11 +191,11 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="bench-h">Estimator bench for the shipped E1 records. <span class="muted">Pick two operator sets and compare.</span></h2>
+          <h2 id="bench-h">Compare estimates from the released E1 records. <span class="muted">Choose two operator sets to see how the estimate changes.</span></h2>
         </div>
         <p id="status" role="status" aria-live="polite" aria-busy="true" class="status">Loading the saved records</p>
         <div id="error" class="error" role="alert" hidden>
-          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> The saved records did not load, so the bench and the figures are empty. Check the connection, then retry.</p>
+          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> The saved records could not load. Check your connection and try again.</p>
           <button id="retry" class="btn btn--secondary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Retry loading</button>
         </div>
         <div id="app" class="grid grid--top fill bench__row ui ui-bench" hidden></div>
@@ -205,7 +207,7 @@
   <section class="section desk-only" id="playback" aria-labelledby="playback-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="playback-h">Bench playback for set A. <span class="muted">Operators enter one at a time.</span></h2>
+        <h2 id="playback-h">Replay operator set A. <span class="muted">Add one operator at each step.</span></h2>
       </div>
       <div id="app3" class="grid grid--top fill" hidden></div>
     </div>
@@ -214,7 +216,7 @@
   <section class="section" id="limits" style="--hm: 2" aria-labelledby="limits-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="limits-h">Methods and limits of this DafnyCert study. <span class="muted">What ran and what did not.</span></h2>
+        <h2 id="limits-h">Methods and limitations. <span class="muted">Completed checks and unrun tests.</span></h2>
       </div>
       <div class="grid grid--top fill">
         <div class="span-6 limits-col">
@@ -241,7 +243,7 @@
             </details>
             <details>
               <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z"/><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193"/><circle cx="10.5" cy="6.5" r=".5"/></svg>Evidence labels and sources</summary>
-              <p>Each claim carries one label in the study's claims file: clean rerun (the extension and AMENDMENT-2), released-output replay (Table 5), actual local execution (the artifact's clean-subset script), separately implemented local validation (the second implementations), authored diagnostic (the simulation and the scope of the intervals) and unrun (the certificate recheck and the Transfer Set test). Paper: Silva, Amaral, Martins and Mendes, "DafnyCert: Certifying Specification Strength in Dafny", arXiv:2611.15548 (version 1). Artifact: Zenodo 10.5281/zenodo.23326759, MIT licence. The word-highlight moment and the page system come from taste-skill 2.5.1 (MIT). Icons: Lucide (ISC). Fonts: Epilogue and Spectral (SIL Open Font License 1.1). No model-generated text is shown: the bench shows only file names, method names and operator codes.</p>
+              <p>Each claim carries one label in the study's claims file: clean rerun (the extension and AMENDMENT-2), released-output replay (Table 5), actual local execution (the artifact's clean-subset script), separately implemented local validation (the second implementations), authored diagnostic (the simulation and the scope of the intervals) and unrun (the certificate recheck and the Transfer Set test). Paper: Silva, Amaral, Martins and Mendes, "DafnyCert: Certifying Specification Strength in Dafny", arXiv:2611.15548 (version 1). Artifact: Zenodo 10.5281/zenodo.23326759, MIT licence. The word-highlight moment and the page system come from taste-skill 2.5.1 (MIT). Icons: Lucide (ISC). Fonts: Epilogue and Spectral (SIL Open Font License 1.1). The bench displays file names, method names and operator codes from the released records.</p>
             </details>
           </div>
           <div class="btn-row">
@@ -267,7 +269,7 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Try the estimator on the shipped records</h2>
+        <h2 id="close-h">Explore the released records</h2>
         <p>The bench runs in your browser and exports a record that a bundled checker recomputes from the same data.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#bench">Try the estimator<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>

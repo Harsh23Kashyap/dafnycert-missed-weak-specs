@@ -7,3 +7,5 @@ PUBLICATION_DOCUMENTS.json records exactly two reviewed original/publication has
 The external DafnyCert artifact and private execution receipts are not included. Licences and attribution are in DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md. The compact source download omits only the screenshots explicitly listed in its download notes; the complete split archive retains every released file.
 
 The static site is prepared for hosting at the domain root. Its example address is a predeployment placeholder, not a live-site claim. Replace it with the actual host before production publication.
+
+Humanizer review: simplified the opening question, section headings and instructions. Numerical claims, data, methods and conflicting outcomes are unchanged. The website build and projection checker passed; these checks do not rerun the scientific study.
