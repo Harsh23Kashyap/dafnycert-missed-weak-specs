@@ -1,5 +1,9 @@
 # What a weakness search misses in DafnyCert
 
+[Open the website](https://harsh-specification-checks.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/dafnycert-missed-weak-specs)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
+
 An independent study of Silva, Amaral, Martins and Mendes, "DafnyCert: Certifying Specification Strength in Dafny" (arXiv:2611.15548v1, November 2026), built on the paper's released artifact (Zenodo 10.5281/zenodo.23326759, MIT licence).
 
 ## Question
