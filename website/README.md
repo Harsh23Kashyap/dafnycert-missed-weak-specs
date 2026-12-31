@@ -9,4 +9,4 @@ npm run check      # data projection check
 npm run preview    # 127.0.0.1 only
 ```
 
-`SITE_URL` sets the absolute address for og:image, canonical and sitemap; `SITE_BASE` sets the base path (default `./`). Design records: UI-SPEC.md, TASTE_REVIEW.md, UNSLOP_REVIEW.md, UI-REVIEW.md. Files in `public/vendor/taste/` are unedited taste-skill 2.5.1 files (MIT).
+`SITE_URL` sets the absolute social preview and canonical URLs. `SITE_BASE` sets the base path and defaults to `/`. The public site is accessible by direct link. The build emits a crawl-blocking `robots.txt` and leaves the homepage marked `noindex`. Design records: UI-SPEC.md, TASTE_REVIEW.md, UNSLOP_REVIEW.md, UI-REVIEW.md. Files in `public/vendor/taste/` are unedited taste-skill 2.5.1 files (MIT).
