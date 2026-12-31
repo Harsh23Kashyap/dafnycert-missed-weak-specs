@@ -145,7 +145,7 @@ export function mcc(host: HTMLElement, groups: { title: string; rows: MccRow[] }
     s.appendChild(el("line", { x1: x(v), x2: x(v), y1: top, y2: H - bottom + 8, class: "t-grid" }));
     s.appendChild(el("text", { x: x(v), y: H - bottom + 28, class: "t-label", "text-anchor": "middle" }, v === 0 ? "0" : v.toFixed(2).replace(/0$/, "")));
   }
-  s.appendChild(el("text", { x: left, y: H - 4, class: "t-label" }, "MCC, weak as the positive class"));
+  s.appendChild(el("text", { x: W / 2, y: H - 4, class: "t-label", "text-anchor": "middle" }, "MCC, weak as the positive class"));
   let row = 0;
   for (const g of groups) {
     s.appendChild(el("text", { x: 0, y: top + row * rowH + rowH * 0.62, class: "t-note t-strong" }, g.title));
